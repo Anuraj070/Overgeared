@@ -1,0 +1,78 @@
+{
+  "cadRevision": "v26-cad-r1",
+  "cadDetailPass": "R3-Native-Fusion360-Parametric",
+  "kernel": "Autodesk Fusion 360 Native Parametric B-Rep (verified via OpenCASCADE import_step)",
+  "generatedAt": "2026-12-27T18:13:40.452905+00:00",
+  "fusionArchiveFile": "cad/V26_BowlingMachine_Fusion360.f3d",
+  "bowlingMachineStep": "cad/V26_BowlingMachine.step",
+  "structuralStepFile": "cad/V26_Structural.step",
+  "armStepFile": "cad/V26_arm_hollow_tube.step",
+  "measured": {
+    "armSolidCount": 1,
+    "armBoundingBoxMm": [
+      40.0,
+      40.0,
+      710.0
+    ],
+    "armVolumeMm3": 169520.34,
+    "armCrossSectionAreaMm2": 238.761,
+    "armMassKg_Al6061": 0.457705,
+    "armComMm": [
+      0.0,
+      -0.0,
+      1805.0
+    ],
+    "armInertiaY_kgm2": 0.01931027,
+    "structuralSolidCount": 205,
+    "fullAssemblySolidCount": 205,
+    "fusionBodyCount": 205,
+    "fusionNativeJoints": [
+      "JOINT_Shoulder",
+      "JOINT_Wrist",
+      "JOINT_ThumbGate"
+    ],
+    "fusionTimelineErrors": 0,
+    "minGuardSwingClearanceMm": 383.0,
+    "solidBarMassOverHollowRatio": 6.701
+  },
+  "expectedAnalytical": {
+    "armVolumeMm3": 169520.34,
+    "armCrossSectionAreaMm2": 238.761,
+    "armMassKg_Al6061": 0.457705,
+    "armSecondMomentAreaM4": 4.3215748542781214e-08
+  },
+  "errorsPct": {
+    "volumeErrPct": 0.0,
+    "massErrPct": 0.0,
+    "areaErrPct": 0.0
+  },
+  "hashes": {
+    "v26FusionF3dSha256": "136a27a744b5a33134c21ba4f317fc402d209cb77fe9af0d0c938b6df7edd890",
+    "v26BowlingMachineStepSha256": "99b4d29887c0344fee6951c50724589a8f5e8cf329ce3a094ef5250e9e6b1e3a",
+    "v26StructuralStepSha256": "51f624e8d938ed69e53d3fd9ce69fabfaa1bb3d458f75aada238665928316b8e",
+    "v26ArmStepSha256": "f07f8871c30989d7c69a32303cd026d3603ae6ee354f5b244db05c556b410bd2",
+    "v26FusionScriptSha256": "047ce1f2b994f9d34f483f3b95f9879a4235205bf0e8020deb7356c0cf805039",
+    "v26ServoGlbSha256": "1b4431c5e41d921d7518d9af4f45092a1a1e16508b1229e6e1a617b02ff27d71",
+    "v26BenchtopGlbSha256": "957a84d655f09d4973f0cddc5489ce7fea4af0a602fc7a0f78a8bfaa289b542e",
+    "v24StructuralStepSha256": "fbfb71309bb669b4074c90ae35b455c08f347d877277c0bf8dc75d620633e11f",
+    "v21StructuralStepSha256": "93da2207aa22db621705cafde878eb7ffc2a8d73fab49997df3798daf597cd39"
+  },
+  "stepGeometrySha256": "51f624e8d938ed69e53d3fd9ce69fabfaa1bb3d458f75aada238665928316b8e",
+  "armStepSha256": "f07f8871c30989d7c69a32303cd026d3603ae6ee354f5b244db05c556b410bd2",
+  "checks": {
+    "single_hollow_solid": true,
+    "bbox_od_match": true,
+    "bbox_length_match": true,
+    "volume_within_0_1_pct": true,
+    "mass_within_0_1_pct": true,
+    "area_within_0_1_pct": true,
+    "is_truly_hollow_not_solid_bar": true,
+    "distinct_from_v21_step": true,
+    "distinct_from_v24_step": true,
+    "guard_clearance_gt_280mm": true,
+    "structural_multi_solid": true,
+    "full_assembly_rich_solids": true,
+    "fusion_desktop_native_verified": true
+  },
+  "allPassed": true
+}

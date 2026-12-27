@@ -1,0 +1,158 @@
+[
+  {
+    "lag": 1,
+    "configKey": "E",
+    "controllerId": "local_pd",
+    "n": 500,
+    "releasePct": 0,
+    "combined": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "motor": {
+      "count": 399,
+      "pct": 79.80000000000001,
+      "lowerPct": 76.05971137604946,
+      "upperPct": 83.08587793244206
+    },
+    "thermal": {
+      "count": 500,
+      "pct": 100,
+      "lowerPct": 99.23756595384482,
+      "upperPct": 100
+    },
+    "meanSpeedKmh": 125.19839168862259
+  },
+  {
+    "lag": 1,
+    "configKey": "F",
+    "controllerId": "local_predictive",
+    "n": 500,
+    "releasePct": 0,
+    "combined": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "motor": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "thermal": {
+      "count": 500,
+      "pct": 100,
+      "lowerPct": 99.23756595384482,
+      "upperPct": 100
+    },
+    "meanSpeedKmh": 125.21997814450276
+  },
+  {
+    "lag": 1,
+    "configKey": "F",
+    "controllerId": "local_adaptive",
+    "n": 500,
+    "releasePct": 63.2,
+    "combined": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "motor": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "thermal": {
+      "count": 500,
+      "pct": 100,
+      "lowerPct": 99.23756595384482,
+      "upperPct": 100
+    },
+    "meanSpeedKmh": 125.23828715068618
+  },
+  {
+    "lag": 2.5,
+    "configKey": "E",
+    "controllerId": "local_pd",
+    "n": 500,
+    "releasePct": 0,
+    "combined": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "motor": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "thermal": {
+      "count": 500,
+      "pct": 100,
+      "lowerPct": 99.23756595384482,
+      "upperPct": 100
+    },
+    "meanSpeedKmh": 124.9941748376136
+  },
+  {
+    "lag": 2.5,
+    "configKey": "F",
+    "controllerId": "local_predictive",
+    "n": 500,
+    "releasePct": 0,
+    "combined": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "motor": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "thermal": {
+      "count": 500,
+      "pct": 100,
+      "lowerPct": 99.23756595384482,
+      "upperPct": 100
+    },
+    "meanSpeedKmh": 125.04687171650765
+  },
+  {
+    "lag": 2.5,
+    "configKey": "F",
+    "controllerId": "local_adaptive",
+    "n": 500,
+    "releasePct": 0.2,
+    "combined": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "motor": {
+      "count": 0,
+      "pct": 0,
+      "lowerPct": 0,
+      "upperPct": 0.7624340461551825
+    },
+    "thermal": {
+      "count": 500,
+      "pct": 100,
+      "lowerPct": 99.23756595384482,
+      "upperPct": 100
+    },
+    "meanSpeedKmh": 124.89675103958882
+  }
+]

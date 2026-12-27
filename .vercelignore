@@ -1,0 +1,12 @@
+.venv
+.git
+cad
+cpp
+python
+ansys
+docs
+documentation
+reports
+tests
+*.md
+!README.md

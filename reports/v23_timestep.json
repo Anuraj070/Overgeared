@@ -1,0 +1,82 @@
+[
+  {
+    "worn": false,
+    "dt": 0.0002,
+    "speed": 125.23106648817678,
+    "angle": -2.85585883017813,
+    "releaseTime": 0.0927582091744876,
+    "reason": "Gate clear",
+    "combined": true,
+    "energyResidualPct": 0.0002621132051585436
+  },
+  {
+    "worn": false,
+    "dt": 0.0001,
+    "speed": 125.23124031537569,
+    "angle": -2.8558479444147515,
+    "releaseTime": 0.09275909785538991,
+    "reason": "Gate clear",
+    "combined": true,
+    "energyResidualPct": 0.00008208602576462394
+  },
+  {
+    "worn": false,
+    "dt": 0.00005,
+    "speed": 125.23202221309452,
+    "angle": -2.8560787712002633,
+    "releaseTime": 0.0927589947146374,
+    "reason": "Gate clear",
+    "combined": true,
+    "energyResidualPct": 0.00004488635508248941
+  },
+  {
+    "worn": false,
+    "dt": 0.000025,
+    "speed": 125.23241313828284,
+    "angle": -2.7937139452246558,
+    "releaseTime": 0.09275893061981191,
+    "reason": "Gate clear",
+    "combined": true,
+    "energyResidualPct": 0.00001863752862023585
+  },
+  {
+    "worn": true,
+    "dt": 0.0002,
+    "speed": 125.23106648817678,
+    "angle": -2.85585883017813,
+    "releaseTime": 0.0926861269598729,
+    "reason": "Pocket slip",
+    "combined": false,
+    "energyResidualPct": 0.0002621132051585436
+  },
+  {
+    "worn": true,
+    "dt": 0.0001,
+    "speed": 125.2329861208042,
+    "angle": -2.6061225422286456,
+    "releaseTime": 0.09269104605838185,
+    "reason": "Pocket slip",
+    "combined": false,
+    "energyResidualPct": 0.0000826371036690221
+  },
+  {
+    "worn": true,
+    "dt": 0.00005,
+    "speed": 125.23375982101425,
+    "angle": -2.6063520395167656,
+    "releaseTime": 0.0926911055438945,
+    "reason": "Pocket slip",
+    "combined": false,
+    "energyResidualPct": 0.0000449338061568633
+  },
+  {
+    "worn": true,
+    "dt": 0.000025,
+    "speed": 125.23362954629529,
+    "angle": -2.6064183218662587,
+    "releaseTime": 0.09269114610633344,
+    "reason": "Pocket slip",
+    "combined": false,
+    "energyResidualPct": 0.000018552384338576072
+  }
+]

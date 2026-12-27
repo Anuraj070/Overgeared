@@ -1,0 +1,13 @@
+Part_ID,Component_Name,Group,Load_Bearing,Material,Mass_kg,Dimensions_mm,Provenance
+FIX_Pedestal,"Gusseted Steel Baseplate, Levelling Feet & A-Frame",FIX,Yes,ASTM A36 Steel + Al 6061 Pillow Blocks,74.2,960 × 780 × 1550 mm,CAD_DERIVED
+DRIVE_HG_JR703,Mitsubishi HG-JR703 Shoulder Servo (7.0 kW),DRIVE,Yes,Cast Iron / Copper / Electrical Steel,29.0,176 × 176 × 342.5 mm (Ø35 shaft),MANUFACTURER_DATA
+DRIVE_HG_KR43,"Mitsubishi HG-KR43 Wrist Servo (0.4 kW, Remote)",DRIVE,Yes,Al / Electrical Steel,1.4,60 × 60 × 98.3 mm (Ø14 shaft),MANUFACTURER_DATA
+DRIVE_HG_KR23,"Mitsubishi HG-KR23 Gate Servo (0.2 kW, Remote)",DRIVE,Yes,Al / Electrical Steel,0.91,60 × 60 × 106.6 mm (Ø14 shaft),MANUFACTURER_DATA
+DRIVE_Transmission,"6:1 Shoulder Pulley, Tensioner & HTD Belt",DRIVE,Yes,Al 7075 Pulleys + Kevlar HTD Belt,2.6,Ø48 -> Ø288 mm + idler tensioner,CAD_DERIVED
+SENSOR_Encoder,16-Bit Local Optical Encoder,SENSOR,No (Cosmetic/Enclosure),Anodized Al / Glass Codewheel,0.25,Ø68 × 50 mm,SIMULATION_ASSUMPTION
+FIX_ElecCabinet,"MR-J4 Amplifier Cabinet, HMI & E-Stop",ENCLOSURE,No (Cosmetic/Enclosure),Powder-Coated Sheet Steel,15.4,350 × 260 × 720 mm + E-Stop,CAD_DERIVED
+FIX_SafetyGuard,Polycarbonate Rear Safety Guard,ENCLOSURE,No (Cosmetic/Enclosure),Al Extrusion + 6 mm Polycarbonate,6.8,920 × 35 × 1600 mm (>280 mm clear),CAD_DERIVED
+ARM_Tube710,Main Bowling Arm (TRUE Hollow Ø40×2 mm Al 6061-T6),ARM,Yes,Aluminum 6061-T6,0.457705,OD 40 × ID 36 × L 710 mm (OpenCASCADE hollow B-Rep),CAD_DERIVED
+WRIST_Cradle,"Machined Wrist Clevis, Bearing Caps & TPU Cradle",WRIST,Yes,Al 6061-T6 + Shore 75A TPU,0.17,H = 90 mm effective wrist-to-ball,CAD_DERIVED
+GATE_Thumb,Articulated Contoured Thumb Gate + TPU Pad,GATE,Yes,Al 6061-T6 + Shore 75A TPU,0.032805,54 × 34 × 25 mm,CAD_DERIVED
+BALL_Cricket,Regulation Men's Stitched Cricket Ball,BALL,Yes,Cork / Twine / Stitched Leather,0.16,Ø72.0 mm (R = 36 mm),RESEARCH_PAPER

@@ -1,0 +1,11 @@
+Part_ID,Component_Name,Group,Load_Bearing,Material,Mass_kg,Dimensions_mm,Provenance
+FIX_Pedestal,"Baseplate, Lightened A-Frame, Gussets, UCP Bearings & Tensioner Bracket",FIX,Yes,ASTM A36 Steel + Bearing Steel,82.6,980 × 800 × 1555 mm,CAD_DERIVED
+DRIVE_HG_JR703,Mitsubishi HG-JR703 Shoulder Servo (7.0 kW),DRIVE,Yes,Cast Iron / Copper / Steel,29.0,176 × 176 × 342.5 mm,MANUFACTURER
+DRIVE_Transmission,"Toothed HTD Pulleys (Ø48 18T / Ø288 60T), Mounted Idler & Molded Belt",DRIVE,Yes,Bronze/Al Pulleys + Kevlar HTD Belt,3.1,6:1 toothed HTD + exact-tangent idler,CAD_DERIVED
+SENSOR_Encoder,16-Bit Local Optical Encoder,SENSOR,No,Anodized Al / Glass,0.25,Ø68 × 48 mm,ASSUMED
+ENCLOSURE_Cabinet,"MR-J4 Amplifier Cabinet, Latch, Louvers & Guarded E-Stop",ENCLOSURE,No,Powder-Coated Sheet Steel,16.2,320 × 250 × 720 mm,CAD_DERIVED
+ENCLOSURE_Guard,Extrusion-Framed 6 mm Polycarbonate Safety Guard,ENCLOSURE,No,Al Extrusion + Polycarbonate,7.4,940 × 6 × 1620 mm,CAD_DERIVED
+ARM_HollowTube,Main Bowling Arm (TRUE Hollow Ø40×2 mm Al 6061-T6),ARM,Yes,Aluminum 6061-T6,0.457705,OD 40 × ID 36 × L 710 mm,CAD_DERIVED
+WRIST_Clevis,"Machined U-Clevis, Pushrod & Curved Concave TPU Cradle",WRIST,Yes,Al 6061-T6 + Shore 75A TPU,0.17,"H = 90 mm, inner gap 78 mm (3 mm clear/side)",CAD_DERIVED
+GATE_Thumb,"Sculpted Curved Thumb Gate, TPU Pad & Helix Torsion Spring",GATE,Yes,Al 6061-T6 + Shore 75A TPU + Spring Steel,0.032805,Concentric R=36.2 mm pad + helical return spring,CAD_DERIVED
+BALL_Cricket,Regulation Stitched Cricket Ball,BALL,Yes,Cork / Twine / Leather,0.16,Ø72.0 mm (R = 36 mm),LITERATURE

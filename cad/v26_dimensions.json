@@ -1,0 +1,92 @@
+{
+  "cadRevision": "v26-cad-r1",
+  "unitSystem": "mm, kg, s (STEP mm; GLB & physics SI meters)",
+  "shoulderAxisHeightMm": 1450.0,
+  "baseplate": {
+    "widthMm": 980.0,
+    "depthMm": 800.0,
+    "thicknessMm": 30.0,
+    "zBottomMm": 0.0,
+    "levellingFootHeightMm": 32.0
+  },
+  "frame": {
+    "columnSectionMm": [
+      100.0,
+      120.0
+    ],
+    "columnSpanXMm": 380.0,
+    "columnYCenterMm": -195.0,
+    "crossBraceDiameterMm": 48.0,
+    "gussetThicknessMm": 16.0
+  },
+  "arm": {
+    "outerDiameterMm": 40.0,
+    "innerDiameterMm": 36.0,
+    "wallThicknessMm": 2.0,
+    "lengthMm": 710.0,
+    "material": "Aluminum 6061-T6",
+    "densityKgM3": 2700.0,
+    "yieldStrengthMPa": 276.0,
+    "youngsModulusGPa": 68.9,
+    "rootCollarOuterDiaMm": 58.0,
+    "rootCollarLengthMm": 72.0
+  },
+  "shaft": {
+    "diameterMm": 35.0,
+    "lengthMm": 410.0,
+    "material": "AISI 4140 Alloy Steel",
+    "densityKgM3": 7850.0,
+    "yieldStrengthMPa": 655.0
+  },
+  "transmission": {
+    "ratio": 6.0,
+    "drivePulleyDiaMm": 48.0,
+    "drivenPulleyDiaMm": 288.0,
+    "pulleyWidthMm": 42.0,
+    "centerDistanceMm": 575.0,
+    "beltYCenterMm": -115.0
+  },
+  "motorServo": {
+    "model": "HG-JR703",
+    "flangeMm": 176.0,
+    "bodyLengthMm": 342.5,
+    "shaftDiaMm": 35.0,
+    "massKg": 29.0,
+    "centerZMm": 875.0,
+    "centerYMm": -330.0
+  },
+  "motorBenchtop": {
+    "model": "34HS59-6004D-E1000",
+    "flangeMm": 86.0,
+    "bodyLengthMm": 151.5,
+    "armLengthMm": 320.0,
+    "shoulderAxisHeightMm": 550.0,
+    "pinionCenterZMm": 454.0,
+    "spurGearRatio": 3.0
+  },
+  "wrist": {
+    "lengthMm": 90.0,
+    "effectiveMassKg": 0.17,
+    "pivotShaftDiaMm": 12.0,
+    "clevisWidthMm": 64.0
+  },
+  "thumbGate": {
+    "effectiveMassKg": 0.032805,
+    "hingeOffsetXMm": 24.0,
+    "hingeOffsetZMm": 52.0,
+    "heightMm": 56.0,
+    "widthMm": 34.0
+  },
+  "ball": {
+    "diameterMm": 72.0,
+    "radiusMm": 36.0,
+    "massKg": 0.16
+  },
+  "guard": {
+    "widthMm": 940.0,
+    "heightMm": 1620.0,
+    "thicknessMm": 6.0,
+    "yCenterMm": -395.0,
+    "minSwingClearanceMm": 280.0
+  }
+}

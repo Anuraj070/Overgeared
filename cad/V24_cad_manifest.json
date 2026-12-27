@@ -1,0 +1,45 @@
+{
+  "cadRevision": "v24-cad-r1",
+  "generatedAt": "2026-12-27T15:04:21.937332+00:00",
+  "pipeline": "build123d (OpenCASCADE 8 B-Rep) -> STEP -> Direct Tessellation -> GLB 2.0 -> Three.js",
+  "fusionDesktopExecution": "PENDING (script syntax-checked only; Fusion 360 not installed locally)",
+  "distinctFromV21": true,
+  "files": {
+    "bowlingMachineStep": {
+      "path": "cad/V24_BowlingMachine.step",
+      "sha256": "e619a1cd87c4649ee40ef1ed73764e80a217cc494abe52a2c33c37c190645c56",
+      "bytes": 1153376
+    },
+    "structuralStep": {
+      "path": "cad/V24_Structural.step",
+      "sha256": "fbfb71309bb669b4074c90ae35b455c08f347d877277c0bf8dc75d620633e11f",
+      "bytes": 357190
+    },
+    "armHollowStep": {
+      "path": "cad/V24_arm_hollow_tube.step",
+      "sha256": "c8889c38c68215ea3cabe1d53eb3324261abf81351ddc4580710cddd913640d9",
+      "bytes": 9407
+    },
+    "fusionScript": {
+      "path": "cad/V24_Fusion360.py",
+      "sha256": "7b6a37bd92bf2147a752f8b78b08c80890fa8429a8be7f429b660dfd17eafae4",
+      "bytes": 3331
+    },
+    "servoGlb": {
+      "path": "public/models/v24_servo.glb",
+      "sha256": "4a33762ba34e951d831e98ed30c455d75011756221ebe3bf82cd7c9ec7651ffe",
+      "bytes": 695608
+    },
+    "benchtopGlb": {
+      "path": "public/models/v24_benchtop.glb",
+      "sha256": "447f7f18e89a9e4cb5387ff924b528f22530d8e9cd99c5cc65dd77dff83bc012",
+      "bytes": 85408
+    }
+  },
+  "v21Comparison": {
+    "v21StructuralStepSha256": "93da2207aa22db621705cafde878eb7ffc2a8d73fab49997df3798daf597cd39",
+    "v24StructuralStepSha256": "fbfb71309bb669b4074c90ae35b455c08f347d877277c0bf8dc75d620633e11f",
+    "bytesMatchV21": false
+  },
+  "allVerificationChecksPassed": true
+}

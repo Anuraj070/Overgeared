@@ -1,0 +1,799 @@
+{
+  "generatedAt": "2026-12-27T11:25:18.777Z",
+  "softwareVersion": "21.0.0",
+  "seed": 21001,
+  "samplesPerConfigPerScenario": 200,
+  "summary": {
+    "totalScenarios": 12,
+    "fStrictlyBeatsE": 1,
+    "fTiesE": 8,
+    "fTrailsE": 3,
+    "honestFinding": "Config F strictly outperformed Config E in 1/12 scenarios, tied in 8, and trailed in 3."
+  },
+  "scenarios": [
+    {
+      "id": "nominal_2ms",
+      "label": "Nominal (±2 ms jitter)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 35,
+          "passPct": 17.5,
+          "wilsonLowerPct": 12.86,
+          "wilsonUpperPct": 23.36,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.16,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.8,
+          "angleSdDeg": 2.9,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.23,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -3.08,
+          "angleSdDeg": 0.24,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.25,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -3.03,
+          "angleSdDeg": 0.14,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 82.5,
+        "E_minus_D_pp": 82.5
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "high_jitter_4ms",
+      "label": "High Timing Jitter (±4 ms)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 16,
+          "passPct": 8,
+          "wilsonLowerPct": 4.98,
+          "wilsonUpperPct": 12.6,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 124.97,
+          "speedSdKmh": 0.48,
+          "meanAngleDeg": -2.62,
+          "angleSdDeg": 5.78,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.22,
+          "speedSdKmh": 0.44,
+          "meanAngleDeg": -3.1,
+          "angleSdDeg": 0.29,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 194,
+          "passPct": 97,
+          "wilsonLowerPct": 93.61,
+          "wilsonUpperPct": 98.62,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.24,
+          "speedSdKmh": 0.44,
+          "meanAngleDeg": -3.06,
+          "angleSdDeg": 0.18,
+          "earlyCount": 0,
+          "clipCount": 6,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": -3,
+        "F_minus_D_pp": 89,
+        "E_minus_D_pp": 92
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "low_jitter_0_5ms",
+      "label": "Low Timing Jitter (±0.5 ms)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 155,
+          "passPct": 77.5,
+          "wilsonLowerPct": 71.23,
+          "wilsonUpperPct": 82.74,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.22,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.94,
+          "angleSdDeg": 0.78,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.23,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -3.06,
+          "angleSdDeg": 0.24,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.25,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -3.02,
+          "angleSdDeg": 0.15,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 22.5,
+        "E_minus_D_pp": 22.5
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "shared_timing_delay",
+      "label": "Shared Upstream + Local Delay",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": false,
+          "incompatibleReason": "Incompatible experiment setup: Controller \"V16 Delayed\" has no independent local encoder loop, so local-clock faults (sharedTimingDelay) do not physically exist on this controller.",
+          "passPct": null
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 36,
+          "passPct": 18,
+          "wilsonLowerPct": 13.29,
+          "wilsonUpperPct": 23.91,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.17,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.88,
+          "angleSdDeg": 2.91,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 34,
+          "passPct": 17,
+          "wilsonLowerPct": 12.43,
+          "wilsonUpperPct": 22.82,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.19,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.84,
+          "angleSdDeg": 2.89,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": -1,
+        "F_minus_D_pp": null,
+        "E_minus_D_pp": null
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "separation_shift",
+      "label": "Unpredictable Separation Shift",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 32,
+          "passPct": 16,
+          "wilsonLowerPct": 11.57,
+          "wilsonUpperPct": 21.71,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.2,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.11,
+          "angleSdDeg": 2.12,
+          "earlyCount": 72,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 33,
+          "passPct": 16.5,
+          "wilsonLowerPct": 12,
+          "wilsonUpperPct": 22.27,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.21,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.17,
+          "angleSdDeg": 2.11,
+          "earlyCount": 72,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 31,
+          "passPct": 15.5,
+          "wilsonLowerPct": 11.14,
+          "wilsonUpperPct": 21.16,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.22,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.16,
+          "angleSdDeg": 2.11,
+          "earlyCount": 72,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": -1,
+        "F_minus_D_pp": -0.5,
+        "E_minus_D_pp": 0.5
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "sensor_lag_1ms",
+      "label": "Extra Sensor Lag (+1.0 ms)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": false,
+          "incompatibleReason": "Incompatible experiment setup: Controller \"V16 Delayed\" has no independent local encoder loop, so local-clock faults (extraSensorLagMs) do not physically exist on this controller.",
+          "passPct": null
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 0,
+          "passPct": 0,
+          "wilsonLowerPct": 0,
+          "wilsonUpperPct": 1.88,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.25,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -1.1,
+          "angleSdDeg": 0.25,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 8,
+          "passPct": 4,
+          "wilsonLowerPct": 2.04,
+          "wilsonUpperPct": 7.69,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.25,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -1.75,
+          "angleSdDeg": 0.16,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 4,
+        "F_minus_D_pp": null,
+        "E_minus_D_pp": null
+      },
+      "fOutperformsE": true
+    },
+    {
+      "id": "sensor_lag_2_5ms",
+      "label": "Extra Sensor Lag (+2.5 ms)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": false,
+          "incompatibleReason": "Incompatible experiment setup: Controller \"V16 Delayed\" has no independent local encoder loop, so local-clock faults (extraSensorLagMs) do not physically exist on this controller.",
+          "passPct": null
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 0,
+          "passPct": 0,
+          "wilsonLowerPct": 0,
+          "wilsonUpperPct": 1.88,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.17,
+          "speedSdKmh": 0.42,
+          "meanAngleDeg": 2.05,
+          "angleSdDeg": 0.28,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 0,
+          "passPct": 0,
+          "wilsonLowerPct": 0,
+          "wilsonUpperPct": 1.88,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.19,
+          "speedSdKmh": 0.41,
+          "meanAngleDeg": 1.82,
+          "angleSdDeg": 0.25,
+          "earlyCount": 0,
+          "clipCount": 26,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": null,
+        "E_minus_D_pp": null
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "encoder_noise_3x",
+      "label": "High Encoder Noise (3×)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 35,
+          "passPct": 17.5,
+          "wilsonLowerPct": 12.86,
+          "wilsonUpperPct": 23.36,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.16,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -2.8,
+          "angleSdDeg": 2.9,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.23,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -3.08,
+          "angleSdDeg": 0.24,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.25,
+          "speedSdKmh": 0.43,
+          "meanAngleDeg": -3.03,
+          "angleSdDeg": 0.14,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 82.5,
+        "E_minus_D_pp": 82.5
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "grip_wear",
+      "label": "Worn TPU Grip (210 N, μ=0.42)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 18,
+          "passPct": 9,
+          "wilsonLowerPct": 5.77,
+          "wilsonUpperPct": 13.78,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.09,
+          "speedSdKmh": 0.54,
+          "meanAngleDeg": -1.28,
+          "angleSdDeg": 4.27,
+          "earlyCount": 106,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 94,
+          "passPct": 47,
+          "wilsonLowerPct": 40.2,
+          "wilsonUpperPct": 53.91,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.16,
+          "speedSdKmh": 0.54,
+          "meanAngleDeg": -1.55,
+          "angleSdDeg": 3.19,
+          "earlyCount": 106,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 94,
+          "passPct": 47,
+          "wilsonLowerPct": 40.2,
+          "wilsonUpperPct": 53.91,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.17,
+          "speedSdKmh": 0.54,
+          "meanAngleDeg": -1.49,
+          "angleSdDeg": 3.2,
+          "earlyCount": 106,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 38,
+        "E_minus_D_pp": 38
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "motor_thermal_derate",
+      "label": "Motor Thermal Derate (82%)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 1,
+          "passPct": 0.5,
+          "wilsonLowerPct": 0.09,
+          "wilsonUpperPct": 2.78,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 126.46,
+          "speedSdKmh": 1.41,
+          "meanAngleDeg": -2.78,
+          "angleSdDeg": 2.92,
+          "earlyCount": 0,
+          "clipCount": 197,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 3,
+          "passPct": 1.5,
+          "wilsonLowerPct": 0.51,
+          "wilsonUpperPct": 4.32,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 126.53,
+          "speedSdKmh": 1.41,
+          "meanAngleDeg": -3.06,
+          "angleSdDeg": 0.29,
+          "earlyCount": 0,
+          "clipCount": 197,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 3,
+          "passPct": 1.5,
+          "wilsonLowerPct": 0.51,
+          "wilsonUpperPct": 4.32,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 126.55,
+          "speedSdKmh": 1.41,
+          "meanAngleDeg": -3.02,
+          "angleSdDeg": 0.2,
+          "earlyCount": 0,
+          "clipCount": 197,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 1,
+        "E_minus_D_pp": 1
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "heavy_arm_plus20",
+      "label": "Heavy Arm (+20% ma)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 36,
+          "passPct": 18,
+          "wilsonLowerPct": 13.29,
+          "wilsonUpperPct": 23.91,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 125.51,
+          "speedSdKmh": 0.44,
+          "meanAngleDeg": -2.82,
+          "angleSdDeg": 2.91,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.57,
+          "speedSdKmh": 0.44,
+          "meanAngleDeg": -3.09,
+          "angleSdDeg": 0.24,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 200,
+          "passPct": 100,
+          "wilsonLowerPct": 98.12,
+          "wilsonUpperPct": 100,
+          "exceeds95LowerBound": true,
+          "meanSpeedKmh": 125.59,
+          "speedSdKmh": 0.44,
+          "meanAngleDeg": -3.04,
+          "angleSdDeg": 0.16,
+          "earlyCount": 0,
+          "clipCount": 0,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 82,
+        "E_minus_D_pp": 82
+      },
+      "fOutperformsE": false
+    },
+    {
+      "id": "fast_135_kmh",
+      "label": "High Speed Target (135 km/h)",
+      "n": 200,
+      "seed": 21001,
+      "configs": {
+        "D": {
+          "controllerId": "v16_delayed",
+          "compatible": true,
+          "passed": 6,
+          "passPct": 3,
+          "wilsonLowerPct": 1.38,
+          "wilsonUpperPct": 6.39,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 135.64,
+          "speedSdKmh": 0.91,
+          "meanAngleDeg": -2.87,
+          "angleSdDeg": 3.14,
+          "earlyCount": 27,
+          "clipCount": 156,
+          "retainedCount": 0
+        },
+        "E": {
+          "controllerId": "local_pd",
+          "compatible": true,
+          "passed": 38,
+          "passPct": 19,
+          "wilsonLowerPct": 14.17,
+          "wilsonUpperPct": 25,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 135.73,
+          "speedSdKmh": 0.91,
+          "meanAngleDeg": -3.16,
+          "angleSdDeg": 0.31,
+          "earlyCount": 27,
+          "clipCount": 156,
+          "retainedCount": 0
+        },
+        "F": {
+          "controllerId": "local_predictive",
+          "compatible": true,
+          "passed": 38,
+          "passPct": 19,
+          "wilsonLowerPct": 14.17,
+          "wilsonUpperPct": 25,
+          "exceeds95LowerBound": false,
+          "meanSpeedKmh": 135.74,
+          "speedSdKmh": 0.91,
+          "meanAngleDeg": -3.08,
+          "angleSdDeg": 0.21,
+          "earlyCount": 27,
+          "clipCount": 156,
+          "retainedCount": 0
+        }
+      },
+      "deltas": {
+        "F_minus_E_pp": 0,
+        "F_minus_D_pp": 16,
+        "E_minus_D_pp": 16
+      },
+      "fOutperformsE": false
+    }
+  ],
+  "timestepRefinement": {
+    "nominal": [
+      {
+        "dtMs": 0.2,
+        "speedKmh": 125.2312,
+        "angleDeg": -3.3557,
+        "releaseTimeMs": 92.8088,
+        "reason": "Gate clear",
+        "energyResidualPct": 0.00026
+      },
+      {
+        "dtMs": 0.1,
+        "speedKmh": 125.2342,
+        "angleDeg": -3.106,
+        "releaseTimeMs": 92.8109,
+        "reason": "Gate clear",
+        "energyResidualPct": 0.00009
+      },
+      {
+        "dtMs": 0.05,
+        "speedKmh": 125.2361,
+        "angleDeg": -2.9813,
+        "releaseTimeMs": 92.8112,
+        "reason": "Gate clear",
+        "energyResidualPct": 0.00005
+      },
+      {
+        "dtMs": 0.025,
+        "speedKmh": 125.2365,
+        "angleDeg": -2.919,
+        "releaseTimeMs": 92.8111,
+        "reason": "Gate clear",
+        "energyResidualPct": 0.00002
+      }
+    ],
+    "grip_wear": [
+      {
+        "dtMs": 0.2,
+        "speedKmh": 125.2369,
+        "angleDeg": -2.8562,
+        "releaseTimeMs": 92.7382,
+        "reason": "Pocket slip",
+        "energyResidualPct": 0.00027
+      },
+      {
+        "dtMs": 0.1,
+        "speedKmh": 125.2366,
+        "angleDeg": -2.8562,
+        "releaseTimeMs": 92.743,
+        "reason": "Pocket slip",
+        "energyResidualPct": 0.00008
+      },
+      {
+        "dtMs": 0.05,
+        "speedKmh": 125.238,
+        "angleDeg": -2.7316,
+        "releaseTimeMs": 92.7442,
+        "reason": "Pocket slip",
+        "energyResidualPct": 0.00005
+      },
+      {
+        "dtMs": 0.025,
+        "speedKmh": 125.2379,
+        "angleDeg": -2.7317,
+        "releaseTimeMs": 92.7443,
+        "reason": "Pocket slip",
+        "energyResidualPct": 0.00002
+      }
+    ]
+  }
+}

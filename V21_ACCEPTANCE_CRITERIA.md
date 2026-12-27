@@ -1,0 +1,9 @@
+# BowlingLab V21 — Acceptance Criteria
+
+1. **Bug 1 (SHA-256 Load Identity)**: Nominal Config F vs `+2 ms` shared delay produce distinct 64-char SHA-256 load-history digests computed from normalized exported 21-column CSV rows; identical normalized histories reproduce identically; `ansysValidator` rejects mismatched `loadHistorySha256` or `structuralAnalysisSha256`.
+2. **Bug 2 (Python vs TS 17-Point Verification)**: All powered 3-DOF cases — including `F_grip_wear` — agree on **physical release reason** (`Gate clear` vs `Pocket slip` vs `Grip overload`), speed (`< 0.5%`), angle (`< 0.5°`), time (`< 0.5 ms`), contact peak, and energy residual (`< 1%`). Any mechanism mismatch fails verification automatically.
+3. **Bug 3 (Immutable Replay)**: Six-delivery replay restores the exact `RecordedDelivery.result` without invoking `simulateDelivery()`, matching release state, bounce, trajectory, stump contact list, bail dislodgement, and energies bit-for-bit.
+4. **Bug 4 (Delivery Counter & Lifecycle)**: First `BOWL` executes Ball `#1`; second executes Ball `#2`. Replay, pause, restart, camera switches, and parameter edits never increment the counter.
+5. **Visual & Asset Quality**: Zero capsule near-camera spectators, realistic weathered pitch + distinct adjacent strips + natural outfield grass, detailed pavilion/3-tier stadium/lattice floodlights, dramatic floodlit Night Match, hero opening camera showing the machine prominently, zero unexplained wireframe sphere in Machine mode, crisp Grip close-up across rewind/config/replay/workspace switches.
+6. **Tests & Performance**: All 110+ Vitest tests pass, C++17 cross-check passes, `60 FPS` target / `≥ 30 FPS` on MacBook, `0` console/page/WebGL errors across `1280×720`–`2560×1440`.
+7. **Honesty**: Zero fabricated FEA results, zero claimed Blender/Fusion execution, Config C locked as published reference.

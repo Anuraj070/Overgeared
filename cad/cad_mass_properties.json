@@ -1,0 +1,825 @@
+{
+  "generatedAt": "2026-12-27T10:30:34.683348+00:00",
+  "cadRevision": "v20-cad-r1",
+  "unitSystem": "SI (m, kg, kg*m^2)",
+  "stepKernel": "OpenCASCADE (build123d 0.15.0)",
+  "assemblies": {
+    "v20_servo": {
+      "totalMassKg": 131.381,
+      "movingMassKg": 0.82051,
+      "armEffectiveLengthM": 0.71,
+      "wristEffectiveLengthM": 0.09,
+      "shoulderAxisHeightM": 1.45,
+      "components": [
+        {
+          "id": "FIX_Pedestal",
+          "name": "Gusseted Steel Baseplate, Levelling Feet & A-Frame",
+          "assembly": "v20_servo",
+          "group": "FIX",
+          "loadBearing": true,
+          "material": "ASTM A36 Steel + Al 6061 Pillow Blocks",
+          "densityKgM3": 7850.0,
+          "massKg": 74.2,
+          "comLocalM": [
+            0.0,
+            -0.15,
+            0.58
+          ],
+          "inertiaTensorKgM2": [
+            [
+              15.6,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              17.1,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              6.9
+            ]
+          ],
+          "principalInertiaKgM2": [
+            15.6,
+            17.1,
+            6.9
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            0
+          ],
+          "dimensionsMm": "960 \u00d7 780 \u00d7 1550 mm",
+          "provenance": "CAD_DERIVED",
+          "notes": "Fixed ground frame with 4 levelling feet, gusset plates & dual bored bearing blocks."
+        },
+        {
+          "id": "DRIVE_HG_JR703",
+          "name": "Mitsubishi HG-JR703 Shoulder Servo (7.0 kW)",
+          "assembly": "v20_servo",
+          "group": "DRIVE",
+          "loadBearing": true,
+          "material": "Cast Iron / Copper / Electrical Steel",
+          "densityKgM3": 7200.0,
+          "massKg": 29.0,
+          "comLocalM": [
+            0.0,
+            -0.334,
+            0.875
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.36,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.15,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.36
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.36,
+            0.15,
+            0.36
+          ],
+          "jointOriginM": [
+            0,
+            -0.1625,
+            0.875
+          ],
+          "dimensionsMm": "176 \u00d7 176 \u00d7 342.5 mm (\u00d835 shaft)",
+          "provenance": "MANUFACTURER_DATA",
+          "notes": "Official MELSERVO-J4 envelope; rotor J=43.3e-4 kg\u00b7m\u00b2 reflected across 6:1 belt."
+        },
+        {
+          "id": "DRIVE_HG_KR43",
+          "name": "Mitsubishi HG-KR43 Wrist Servo (0.4 kW, Remote)",
+          "assembly": "v20_servo",
+          "group": "DRIVE",
+          "loadBearing": true,
+          "material": "Al / Electrical Steel",
+          "densityKgM3": 5400.0,
+          "massKg": 1.4,
+          "comLocalM": [
+            -0.15,
+            -0.21,
+            0.47
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.0018,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0009,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0018
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.0018,
+            0.0009,
+            0.0018
+          ],
+          "jointOriginM": [
+            -0.15,
+            -0.1617,
+            0.47
+          ],
+          "dimensionsMm": "60 \u00d7 60 \u00d7 98.3 mm (\u00d814 shaft)",
+          "provenance": "MANUFACTURER_DATA",
+          "notes": "Pedestal-mounted remote wrist actuator so moving hand stays 0.170 kg."
+        },
+        {
+          "id": "DRIVE_HG_KR23",
+          "name": "Mitsubishi HG-KR23 Gate Servo (0.2 kW, Remote)",
+          "assembly": "v20_servo",
+          "group": "DRIVE",
+          "loadBearing": true,
+          "material": "Al / Electrical Steel",
+          "densityKgM3": 5200.0,
+          "massKg": 0.91,
+          "comLocalM": [
+            0.15,
+            -0.207,
+            0.47
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.0012,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0006,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0012
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.0012,
+            0.0006,
+            0.0012
+          ],
+          "jointOriginM": [
+            0.15,
+            -0.1534,
+            0.47
+          ],
+          "dimensionsMm": "60 \u00d7 60 \u00d7 106.6 mm (\u00d814 shaft)",
+          "provenance": "MANUFACTURER_DATA",
+          "notes": "Configs D/E/F gate actuator."
+        },
+        {
+          "id": "DRIVE_Transmission",
+          "name": "6:1 Shoulder Pulley, Tensioner & HTD Belt",
+          "assembly": "v20_servo",
+          "group": "DRIVE",
+          "loadBearing": true,
+          "material": "Al 7075 Pulleys + Kevlar HTD Belt",
+          "densityKgM3": 2810.0,
+          "massKg": 2.6,
+          "comLocalM": [
+            0.0,
+            -0.112,
+            1.3
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.026,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.025,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.026
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.026,
+            0.025,
+            0.026
+          ],
+          "jointOriginM": [
+            0,
+            -0.112,
+            1.45
+          ],
+          "dimensionsMm": "\u00d848 -> \u00d8288 mm + idler tensioner",
+          "provenance": "CAD_DERIVED",
+          "notes": "Assumed \u03b7 = 0.92; zero belt compliance/backlash in ODE."
+        },
+        {
+          "id": "SENSOR_Encoder",
+          "name": "16-Bit Local Optical Encoder",
+          "assembly": "v20_servo",
+          "group": "SENSOR",
+          "loadBearing": false,
+          "material": "Anodized Al / Glass Codewheel",
+          "densityKgM3": 2700.0,
+          "massKg": 0.25,
+          "comLocalM": [
+            0,
+            -0.31,
+            1.45
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.00012,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.00018,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.00012
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.00012,
+            0.00018,
+            0.00012
+          ],
+          "jointOriginM": [
+            0,
+            -0.285,
+            1.45
+          ],
+          "dimensionsMm": "\u00d868 \u00d7 50 mm",
+          "provenance": "SIMULATION_ASSUMPTION",
+          "notes": "Cosmetic representation of 0.30 ms local optical feedback sensor."
+        },
+        {
+          "id": "FIX_ElecCabinet",
+          "name": "MR-J4 Amplifier Cabinet, HMI & E-Stop",
+          "assembly": "v20_servo",
+          "group": "ENCLOSURE",
+          "loadBearing": false,
+          "material": "Powder-Coated Sheet Steel",
+          "densityKgM3": 7850.0,
+          "massKg": 15.4,
+          "comLocalM": [
+            -0.26,
+            0.22,
+            0.48
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.76,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.72,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.34
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.76,
+            0.72,
+            0.34
+          ],
+          "jointOriginM": [
+            -0.26,
+            0.22,
+            0.12
+          ],
+          "dimensionsMm": "350 \u00d7 260 \u00d7 720 mm + E-Stop",
+          "provenance": "CAD_DERIVED",
+          "notes": "Non-load-bearing enclosure housing MR-J4 amplifiers & safety stop."
+        },
+        {
+          "id": "FIX_SafetyGuard",
+          "name": "Polycarbonate Rear Safety Guard",
+          "assembly": "v20_servo",
+          "group": "ENCLOSURE",
+          "loadBearing": false,
+          "material": "Al Extrusion + 6 mm Polycarbonate",
+          "densityKgM3": 1200.0,
+          "massKg": 6.8,
+          "comLocalM": [
+            0,
+            -0.355,
+            0.92
+          ],
+          "inertiaTensorKgM2": [
+            [
+              1.18,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.52,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.4
+            ]
+          ],
+          "principalInertiaKgM2": [
+            1.18,
+            1.52,
+            0.4
+          ],
+          "jointOriginM": [
+            0,
+            -0.355,
+            0.12
+          ],
+          "dimensionsMm": "920 \u00d7 35 \u00d7 1600 mm (>280 mm clear)",
+          "provenance": "CAD_DERIVED",
+          "notes": "Clear of arm swing envelope across full -115\u00b0..+100\u00b0 rotation."
+        },
+        {
+          "id": "ARM_Tube710",
+          "name": "Main Bowling Arm (TRUE Hollow \u00d840\u00d72 mm Al 6061-T6)",
+          "assembly": "v20_servo",
+          "group": "ARM",
+          "loadBearing": true,
+          "material": "Aluminum 6061-T6",
+          "densityKgM3": 2700.0,
+          "massKg": 0.457705,
+          "comLocalM": [
+            0,
+            0,
+            0.355
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.01931027,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.01931027,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.00016569
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.01931027,
+            0.01931027,
+            0.00016569
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            1.45
+          ],
+          "dimensionsMm": "OD 40 \u00d7 ID 36 \u00d7 L 710 mm (OpenCASCADE hollow B-Rep)",
+          "provenance": "CAD_DERIVED",
+          "notes": "Verified true hollow cylinder in V20_servo_arm_hollow_tube.step via STEPControl_Reader re-import."
+        },
+        {
+          "id": "WRIST_Cradle",
+          "name": "Machined Wrist Clevis, Bearing Caps & TPU Cradle",
+          "assembly": "v20_servo",
+          "group": "WRIST",
+          "loadBearing": true,
+          "material": "Al 6061-T6 + Shore 75A TPU",
+          "densityKgM3": 2700.0,
+          "massKg": 0.17,
+          "comLocalM": [
+            0,
+            0,
+            0.045
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.00015017,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.00015017,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              6e-05
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.00015017,
+            0.00015017,
+            6e-05
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            2.16
+          ],
+          "dimensionsMm": "H = 90 mm effective wrist-to-ball",
+          "provenance": "CAD_DERIVED",
+          "notes": "Includes hard stops & TPU friction lining; remote wrist drive required."
+        },
+        {
+          "id": "GATE_Thumb",
+          "name": "Articulated Contoured Thumb Gate + TPU Pad",
+          "assembly": "v20_servo",
+          "group": "GATE",
+          "loadBearing": true,
+          "material": "Al 6061-T6 + Shore 75A TPU",
+          "densityKgM3": 2700.0,
+          "massKg": 0.032805,
+          "comLocalM": [
+            0.012,
+            0,
+            0.027
+          ],
+          "inertiaTensorKgM2": [
+            [
+              9.68e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.68e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              4e-06
+            ]
+          ],
+          "principalInertiaKgM2": [
+            9.68e-06,
+            9.68e-06,
+            4e-06
+          ],
+          "jointOriginM": [
+            0.024,
+            0,
+            2.212
+          ],
+          "dimensionsMm": "54 \u00d7 34 \u00d7 25 mm",
+          "provenance": "CAD_DERIVED",
+          "notes": "Retains ball until \u03b8_gate \u2265 41.25\u00b0 (0.72 rad)."
+        },
+        {
+          "id": "BALL_Cricket",
+          "name": "Regulation Men's Stitched Cricket Ball",
+          "assembly": "v20_servo",
+          "group": "BALL",
+          "loadBearing": true,
+          "material": "Cork / Twine / Stitched Leather",
+          "densityKgM3": 818.7,
+          "massKg": 0.16,
+          "comLocalM": [
+            0,
+            0,
+            0
+          ],
+          "inertiaTensorKgM2": [
+            [
+              8.294e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.294e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              8.294e-05
+            ]
+          ],
+          "principalInertiaKgM2": [
+            8.294e-05,
+            8.294e-05,
+            8.294e-05
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            2.25
+          ],
+          "dimensionsMm": "\u00d872.0 mm (R = 36 mm)",
+          "provenance": "RESEARCH_PAPER",
+          "notes": "MCC Law 4.1 solid sphere inertia 8.2944e-5 kg\u00b7m\u00b2."
+        }
+      ],
+      "consistencyChecks": [
+        {
+          "name": "Main Arm Effective Length (L)",
+          "cadValue": 0.71,
+          "simValue": 0.71,
+          "unit": "m",
+          "diffPct": 0.0,
+          "status": "PASS",
+          "note": "Matches OpenCASCADE STEP and forwardDynamics.ts."
+        },
+        {
+          "name": "Main Arm Hollow Tube Mass (m_a)",
+          "cadValue": 0.457705,
+          "simValue": 0.457705,
+          "unit": "kg",
+          "diffPct": 0.0,
+          "status": "PASS",
+          "note": "TRUE hollow cylinder OD40\u00d7ID36\u00d7710 mm (NOT solid bar!)."
+        },
+        {
+          "name": "Arm Inertia About Shoulder (I_y)",
+          "cadValue": 0.076993,
+          "simValue": 0.076993,
+          "unit": "kg\u00b7m\u00b2",
+          "diffPct": 0.0,
+          "status": "PASS",
+          "note": "Parallel-axis theorem verified."
+        },
+        {
+          "name": "Wrist Effective Length (H)",
+          "cadValue": 0.09,
+          "simValue": 0.09,
+          "unit": "m",
+          "diffPct": 0.0,
+          "status": "PASS",
+          "note": "Wrist shaft to ball center."
+        },
+        {
+          "name": "Moving Wrist Mass (m_h)",
+          "cadValue": 0.17,
+          "simValue": 0.17,
+          "unit": "kg",
+          "diffPct": 0.0,
+          "status": "PASS",
+          "note": "Remote base-mounted HG-KR43 (1.4 kg)."
+        },
+        {
+          "name": "Thumb Gate Mass (m_t)",
+          "cadValue": 0.032805,
+          "simValue": 0.032805,
+          "unit": "kg",
+          "diffPct": 0.0,
+          "status": "PASS",
+          "note": "Remote base-mounted HG-KR23 (0.91 kg)."
+        }
+      ],
+      "integrityChecks": [
+        {
+          "check": "OpenCASCADE True Hollow Arm B-Rep Export",
+          "passed": true,
+          "detail": "OD 40 mm, ID 36 mm, wall 2 mm, L 710 mm."
+        },
+        {
+          "check": "Parallel-Axis Theorem Verification",
+          "passed": true,
+          "detail": "Max residual = 0.00e+00 kg\u00b7m\u00b2."
+        },
+        {
+          "check": "Positive-Definite Inertia Tensors",
+          "passed": true,
+          "detail": "All 12 components PD (min \u03bb = 4.00e-06 kg\u00b7m\u00b2)."
+        }
+      ],
+      "omittedComponents": [
+        "Remote wrist & thumb gate flexible transmission cables/belts (mass, compliance, backlash omitted from ODE)",
+        "Individual fastener threads, washers, bearing cage rolling elements, and cabinet internal wiring harnesses",
+        "Root clamp bolt mass (+185 g) audited separately from pure hollow tube"
+      ]
+    },
+    "v20_benchtop": {
+      "totalMassKg": 27.645,
+      "movingMassKg": 3.305,
+      "armEffectiveLengthM": 0.32,
+      "wristEffectiveLengthM": 0.09,
+      "shoulderAxisHeightM": 1.45,
+      "components": [
+        {
+          "id": "FIX_BenchtopV9",
+          "name": "V9 Benchtop Frame, 34HS59 Stepper & Pitch Stand",
+          "assembly": "v20_benchtop",
+          "group": "FIX",
+          "loadBearing": true,
+          "material": "Al 6061 Trestle + Steel Stand",
+          "densityKgM3": 4200,
+          "massKg": 24.5,
+          "comLocalM": [
+            0,
+            0,
+            0.65
+          ],
+          "inertiaTensorKgM2": [
+            [
+              3.1,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3.4,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.2
+            ]
+          ],
+          "principalInertiaKgM2": [
+            3.1,
+            3.4,
+            1.2
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            0
+          ],
+          "dimensionsMm": "V9 Fusion Assembly + 0.90 m Stand",
+          "provenance": "CAD_DERIVED",
+          "notes": "Preserved authentic V9 Fusion benchtop geometry."
+        },
+        {
+          "id": "ARM_IBeam320",
+          "name": "V9 320 mm I-Beam Arm + Steel Hub",
+          "assembly": "v20_benchtop",
+          "group": "ARM",
+          "loadBearing": true,
+          "material": "Al 6061-T6 + Steel Hub",
+          "densityKgM3": 2700.0,
+          "massKg": 2.187,
+          "comLocalM": [
+            0,
+            0,
+            0.06463
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.022581,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.022581,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0042
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.022581,
+            0.022581,
+            0.0042
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            1.45
+          ],
+          "dimensionsMm": "L = 320 mm, CG = 64.63 mm",
+          "provenance": "CAD_DERIVED",
+          "notes": "Matches Config A forwardDynamics.ts."
+        },
+        {
+          "id": "WRIST_V9",
+          "name": "V9 Benchtop Wrist, Trigger Linkage & Fingers",
+          "assembly": "v20_benchtop",
+          "group": "WRIST",
+          "loadBearing": true,
+          "material": "Al 6061-T6",
+          "densityKgM3": 2700.0,
+          "massKg": 0.815,
+          "comLocalM": [
+            0,
+            0,
+            0.045
+          ],
+          "inertiaTensorKgM2": [
+            [
+              0.0017,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0017,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0008
+            ]
+          ],
+          "principalInertiaKgM2": [
+            0.0017,
+            0.0017,
+            0.0008
+          ],
+          "jointOriginM": [
+            0,
+            0,
+            1.77
+          ],
+          "dimensionsMm": "H = 90 mm",
+          "provenance": "CAD_DERIVED",
+          "notes": "Includes trigger servo crank horn & pushrod."
+        },
+        {
+          "id": "GATE_V9",
+          "name": "V9 Benchtop Thumb Gate",
+          "assembly": "v20_benchtop",
+          "group": "GATE",
+          "loadBearing": true,
+          "material": "Al 6061-T6",
+          "densityKgM3": 2700.0,
+          "massKg": 0.143,
+          "comLocalM": [
+            0.012,
+            0,
+            0.027
+          ],
+          "inertiaTensorKgM2": [
+            [
+              4.2e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4.2e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2e-05
+            ]
+          ],
+          "principalInertiaKgM2": [
+            4.2e-05,
+            4.2e-05,
+            2e-05
+          ],
+          "jointOriginM": [
+            0.046,
+            0,
+            1.822
+          ],
+          "dimensionsMm": "54 mm gate arm (pivot x=46 mm)",
+          "provenance": "CAD_DERIVED",
+          "notes": "Exact V9 pin0 = [0.046, 0, 0.922]."
+        }
+      ],
+      "consistencyChecks": []
+    }
+  }
+}

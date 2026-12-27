@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "BowlingLab V19 Engineering Team",
+  "description": {
+    "": "Generates the parametric V19 Anthropometric Servo Bowling Machine inside Autodesk Fusion 360. UNEXECUTED until run natively inside Fusion."
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "BowlingLab V20 Engineering Team",
+  "description": {
+    "": "V20 parametric servo assembly using loop-count annular profile verification. UNEXECUTED until run inside Autodesk Fusion 360."
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

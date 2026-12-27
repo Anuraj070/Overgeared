@@ -1,0 +1,97 @@
+{
+  "scope": "Deterministic model only; no manufacturer thermal measurement; no geometry or rating changes",
+  "rows": [
+    {
+      "goal": 95,
+      "actual": 94.94849512837297,
+      "angle": -2.8009166567014114,
+      "mechanical": true,
+      "peakTorqueNm": 33.870198304012135,
+      "preReleaseClipSec": 0,
+      "fullCycleClipSec": 0
+    },
+    {
+      "goal": 105,
+      "actual": 104.99991257584686,
+      "angle": -2.8794964674957484,
+      "mechanical": true,
+      "peakTorqueNm": 41.253433650801355,
+      "preReleaseClipSec": 0,
+      "fullCycleClipSec": 0
+    },
+    {
+      "goal": 110,
+      "actual": 110.03794001460669,
+      "angle": -2.937493734375411,
+      "mechanical": true,
+      "peakTorqueNm": 45.22397039691316,
+      "preReleaseClipSec": 0,
+      "fullCycleClipSec": 0
+    },
+    {
+      "goal": 115,
+      "actual": 115.08521439166762,
+      "angle": -2.9150454550615073,
+      "mechanical": true,
+      "peakTorqueNm": 49.384554084722694,
+      "preReleaseClipSec": 0,
+      "fullCycleClipSec": 0
+    },
+    {
+      "goal": 120,
+      "actual": 120.14071327092802,
+      "angle": -2.931087010324504,
+      "mechanical": true,
+      "peakTorqueNm": 53.72968125968209,
+      "preReleaseClipSec": 0,
+      "fullCycleClipSec": 0
+    },
+    {
+      "goal": 125,
+      "actual": 126.24268458356262,
+      "angle": -3.0964531005684965,
+      "mechanical": false,
+      "peakTorqueNm": 54.7759999999999,
+      "preReleaseClipSec": 0.029599999999999876,
+      "fullCycleClipSec": 0.029599999999999876
+    }
+  ],
+  "ratios": [
+    {
+      "ratio": 4.5,
+      "actual": 131.77397341915767,
+      "mechanical": false,
+      "peakTorqueNm": 54.77599999999995
+    },
+    {
+      "ratio": 5,
+      "actual": 129.56546334786367,
+      "mechanical": false,
+      "peakTorqueNm": 54.77599999999995
+    },
+    {
+      "ratio": 5.5,
+      "actual": 127.48070732572677,
+      "mechanical": false,
+      "peakTorqueNm": 54.77599999999995
+    },
+    {
+      "ratio": 6,
+      "actual": 126.24268458356262,
+      "mechanical": false,
+      "peakTorqueNm": 54.7759999999999
+    },
+    {
+      "ratio": 6.5,
+      "actual": 125.64122339699968,
+      "mechanical": false,
+      "peakTorqueNm": 54.77599999991044
+    },
+    {
+      "ratio": 7,
+      "actual": 125.38804932760934,
+      "mechanical": false,
+      "peakTorqueNm": 54.77599997237532
+    }
+  ]
+}

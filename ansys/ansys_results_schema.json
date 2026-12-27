@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BowlingLab V20 Strict Analysis-Specific ANSYS Mechanical Results Schema",
+  "type": "object",
+  "required": [
+    "solverVersion",
+    "analysisType",
+    "configKey",
+    "cadRevision",
+    "loadHistoryFingerprint",
+    "loadCase",
+    "unitSystem",
+    "materialAssignment",
+    "boundaryConditionRevision",
+    "meshElements",
+    "meshConverged"
+  ],
+  "properties": {
+    "solverVersion": { "type": "string", "minLength": 2 },
+    "analysisType": { "type": "string", "enum": ["static_structural", "transient_structural", "modal", "fatigue"] },
+    "configKey": { "type": "string", "enum": ["A", "B", "D", "E", "F"] },
+    "cadRevision": { "type": "string", "const": "v20-cad-r1" },
+    "loadHistoryFingerprint": { "type": "string", "pattern": "^LH-[0-9a-f]{8}$" },
+    "loadCase": { "type": "string", "minLength": 2 },
+    "unitSystem": { "type": "string", "enum": ["SI (MPa, mm, Hz, N)", "SI (MPa, mm, Hz)"] },
+    "materialAssignment": { "type": "string", "minLength": 2 },
+    "boundaryConditionRevision": { "type": "string", "minLength": 2 },
+    "meshElements": { "type": "integer", "minimum": 100 },
+    "meshConverged": { "type": "boolean" },
+    "maxVonMisesMPa": { "type": "number", "exclusiveMinimum": 0, "maximum": 5000 },
+    "maxPrincipalStressMPa": { "type": "number" },
+    "maxEquivalentStrain": { "type": "number", "minimum": 0, "maximum": 0.5 },
+    "maxTotalDeformationMm": { "type": "number", "minimum": 0, "maximum": 500 },
+    "minFactorOfSafety": { "type": "number", "exclusiveMinimum": 0 },
+    "naturalFrequenciesHz": { "type": "array", "minItems": 3, "items": { "type": "number", "exclusiveMinimum": 0 } },
+    "maxContactPressureMPa": { "type": "number", "minimum": 0 },
+    "fatigueLifeCycles": { "type": "number", "exclusiveMinimum": 0 },
+    "minFatigueFoS": { "type": "number", "exclusiveMinimum": 0 },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "analysisType": { "enum": ["static_structural", "transient_structural"] } } },
+      "then": { "required": ["maxVonMisesMPa", "maxTotalDeformationMm", "minFactorOfSafety"] }
+    },
+    {
+      "if": { "properties": { "analysisType": { "const": "modal" } } },
+      "then": { "required": ["naturalFrequenciesHz"] }
+    },
+    {
+      "if": { "properties": { "analysisType": { "const": "fatigue" } } },
+      "then": { "required": ["fatigueLifeCycles", "minFatigueFoS"] }
+    }
+  ]
+}

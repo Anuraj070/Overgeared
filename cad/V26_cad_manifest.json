@@ -1,0 +1,57 @@
+{
+  "cadRevision": "v26-cad-r1",
+  "cadDetailPass": "R3-Native-Fusion360-Parametric",
+  "generatedAt": "2026-12-27T18:13:40.452905+00:00",
+  "pipeline": "Autodesk Fusion 360 Desktop Native Parametric B-Rep (205 solids, 3 As-Built Revolute Joints) -> F3D / STEP AP214 / Direct Fusion MeshCalculator -> GLB 2.0 -> Three.js",
+  "fusionDesktopExecution": "VERIFIED (Executed live in Autodesk Fusion 360 on macOS via local Fusion MCP; 723 timeline features, 0 timeline errors, 205 B-Rep bodies, 3 As-Built Revolute Joints)",
+  "distinctFromV21": true,
+  "distinctFromV24": true,
+  "files": {
+    "fusionArchiveF3d": {
+      "path": "cad/V26_BowlingMachine_Fusion360.f3d",
+      "sha256": "136a27a744b5a33134c21ba4f317fc402d209cb77fe9af0d0c938b6df7edd890",
+      "bytes": 3855566
+    },
+    "bowlingMachineStep": {
+      "path": "cad/V26_BowlingMachine.step",
+      "sha256": "99b4d29887c0344fee6951c50724589a8f5e8cf329ce3a094ef5250e9e6b1e3a",
+      "bytes": 3019926
+    },
+    "structuralStep": {
+      "path": "cad/V26_Structural.step",
+      "sha256": "51f624e8d938ed69e53d3fd9ce69fabfaa1bb3d458f75aada238665928316b8e",
+      "bytes": 3019922
+    },
+    "armHollowStep": {
+      "path": "cad/V26_arm_hollow_tube.step",
+      "sha256": "f07f8871c30989d7c69a32303cd026d3603ae6ee354f5b244db05c556b410bd2",
+      "bytes": 10525
+    },
+    "fusionScript": {
+      "path": "cad/V26_Fusion360.py",
+      "sha256": "047ce1f2b994f9d34f483f3b95f9879a4235205bf0e8020deb7356c0cf805039",
+      "bytes": 2558
+    },
+    "servoGlb": {
+      "path": "public/models/v26_servo.glb",
+      "sha256": "1b4431c5e41d921d7518d9af4f45092a1a1e16508b1229e6e1a617b02ff27d71",
+      "bytes": 1222880
+    },
+    "benchtopGlb": {
+      "path": "public/models/v26_benchtop.glb",
+      "sha256": "957a84d655f09d4973f0cddc5489ce7fea4af0a602fc7a0f78a8bfaa289b542e",
+      "bytes": 1287308
+    }
+  },
+  "v21Comparison": {
+    "v21StructuralStepSha256": "93da2207aa22db621705cafde878eb7ffc2a8d73fab49997df3798daf597cd39",
+    "v26StructuralStepSha256": "51f624e8d938ed69e53d3fd9ce69fabfaa1bb3d458f75aada238665928316b8e",
+    "bytesMatchV21": false
+  },
+  "v24Comparison": {
+    "v24StructuralStepSha256": "fbfb71309bb669b4074c90ae35b455c08f347d877277c0bf8dc75d620633e11f",
+    "v26StructuralStepSha256": "51f624e8d938ed69e53d3fd9ce69fabfaa1bb3d458f75aada238665928316b8e",
+    "bytesMatchV24": false
+  },
+  "allVerificationChecksPassed": true
+}

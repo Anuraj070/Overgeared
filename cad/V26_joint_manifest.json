@@ -1,0 +1,195 @@
+{
+  "cadRevision": "v26-cad-r1",
+  "cadDetailPass": "R2-CNC-Industrial",
+  "coordinateSystem": "right_handed_Z_up_SI_meters_in_GLB",
+  "assemblies": {
+    "v26_servo": {
+      "shoulderHeightM": 1.45,
+      "idlerCenterM": [
+        0.11239,
+        -0.115,
+        1.13332
+      ],
+      "joints": [
+        {
+          "id": "JOINT_Shoulder",
+          "type": "revolute",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "originM": [
+            0.0,
+            0.0,
+            1.45
+          ],
+          "rangeDeg": [
+            -115,
+            100
+          ],
+          "parent": "ROOT_V26_Servo"
+        },
+        {
+          "id": "JOINT_Wrist",
+          "type": "revolute",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "originM": [
+            0.0,
+            0.0,
+            0.71
+          ],
+          "rangeDeg": [
+            -41.25,
+            41.25
+          ],
+          "parent": "JOINT_Shoulder"
+        },
+        {
+          "id": "JOINT_ThumbGate",
+          "type": "revolute",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "originM": [
+            0.024,
+            0.0,
+            0.052
+          ],
+          "rangeDeg": [
+            0,
+            91.7
+          ],
+          "parent": "JOINT_Wrist"
+        }
+      ]
+    },
+    "v26_benchtop": {
+      "shoulderHeightM": 0.55,
+      "joints": [
+        {
+          "id": "JOINT_Shoulder",
+          "type": "revolute",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "originM": [
+            0.0,
+            0.0,
+            0.55
+          ],
+          "rangeDeg": [
+            -115,
+            100
+          ],
+          "parent": "ROOT_V26_Benchtop"
+        },
+        {
+          "id": "JOINT_Wrist",
+          "type": "revolute",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "originM": [
+            0.0,
+            0.0,
+            0.32
+          ],
+          "rangeDeg": [
+            -41.25,
+            41.25
+          ],
+          "parent": "JOINT_Shoulder"
+        },
+        {
+          "id": "JOINT_ThumbGate",
+          "type": "revolute",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "originM": [
+            0.046,
+            0.0,
+            0.052
+          ],
+          "rangeDeg": [
+            0,
+            91.7
+          ],
+          "parent": "JOINT_Wrist"
+        }
+      ]
+    }
+  },
+  "joints": [
+    {
+      "id": "JOINT_Shoulder",
+      "type": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "originM": [
+        0.0,
+        0.0,
+        1.45
+      ],
+      "rangeDeg": [
+        -115,
+        100
+      ],
+      "parent": "ROOT_V26_Servo"
+    },
+    {
+      "id": "JOINT_Wrist",
+      "type": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "originM": [
+        0.0,
+        0.0,
+        0.71
+      ],
+      "rangeDeg": [
+        -41.25,
+        41.25
+      ],
+      "parent": "JOINT_Shoulder"
+    },
+    {
+      "id": "JOINT_ThumbGate",
+      "type": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "originM": [
+        0.024,
+        0.0,
+        0.052
+      ],
+      "rangeDeg": [
+        0,
+        91.7
+      ],
+      "parent": "JOINT_Wrist"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "method": "Linear Euler-Bernoulli beam finite elements, equivalent static tip force; isolated hollow tube only",
+  "CADRevision": "v23-cad-r1",
+  "sourceLoadHistory": "f806d0abb7d132ef063d9040eee6a1d6d02fdab6535be6eafee5038f4ab76df5",
+  "assumedE_GPa": 69,
+  "lengthM": 0.71,
+  "diameterM": 0.04,
+  "innerDiameterM": 0.036,
+  "momentNm": 218.48,
+  "equivalentTipForceN": 307.71830985915494,
+  "analyticDeflectionMm": 12.311642588230047,
+  "meshResults": [
+    {
+      "elements": 2,
+      "tipDeflectionMm": 12.311642588230029,
+      "rootMomentNm": 218.47999999999973,
+      "rootStressMPa": 101.11128806838393
+    },
+    {
+      "elements": 4,
+      "tipDeflectionMm": 12.311642588230201,
+      "rootMomentNm": 218.4800000000027,
+      "rootStressMPa": 101.11128806838532
+    },
+    {
+      "elements": 8,
+      "tipDeflectionMm": 12.31164258823139,
+      "rootMomentNm": 218.4800000000359,
+      "rootStressMPa": 101.11128806840067
+    },
+    {
+      "elements": 16,
+      "tipDeflectionMm": 12.311642588205872,
+      "rootMomentNm": 218.47999999987377,
+      "rootStressMPa": 101.11128806832563
+    },
+    {
+      "elements": 32,
+      "tipDeflectionMm": 12.311642587890374,
+      "rootMomentNm": 218.4799999910624,
+      "rootStressMPa": 101.11128806424779
+    }
+  ],
+  "limitations": [
+    "Equivalent peak-moment static case, no distributed inertial load or actual dynamic force history",
+    "Perfectly fixed root, linear elastic, no clamp contact or stress concentration",
+    "Not ANSYS, not full-assembly FEA, not proof of safety"
+  ]
+}

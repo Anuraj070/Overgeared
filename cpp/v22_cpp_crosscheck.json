@@ -1,0 +1,74 @@
+[
+  {
+    "case": "Config D (Open Timing)",
+    "n": 150,
+    "dtSec": 0.0001,
+    "cppPassPct": 18.67,
+    "tsPassPct": 18.67,
+    "cppMeanSpeedKmh": 125.078,
+    "tsMeanSpeedKmh": 125.155,
+    "deltaSpeedPct": 0.0619,
+    "cppMeanAngleDeg": -2.781,
+    "tsMeanAngleDeg": -3.139,
+    "deltaAngleDeg": 0.3582,
+    "tsWilson95": [
+      13.24,
+      25.66
+    ],
+    "passed": true
+  },
+  {
+    "case": "Config E (Local PD)",
+    "n": 150,
+    "dtSec": 0.0001,
+    "cppPassPct": 100,
+    "tsPassPct": 100,
+    "cppMeanSpeedKmh": 125.145,
+    "tsMeanSpeedKmh": 125.228,
+    "deltaSpeedPct": 0.0666,
+    "cppMeanAngleDeg": -3.002,
+    "tsMeanAngleDeg": -3.084,
+    "deltaAngleDeg": 0.082,
+    "tsWilson95": [
+      97.5,
+      100
+    ],
+    "passed": true
+  },
+  {
+    "case": "Config F (Scalar Predictive)",
+    "n": 150,
+    "dtSec": 0.0001,
+    "cppPassPct": 100,
+    "tsPassPct": 100,
+    "cppMeanSpeedKmh": 125.16,
+    "tsMeanSpeedKmh": 125.244,
+    "deltaSpeedPct": 0.0669,
+    "cppMeanAngleDeg": -3.002,
+    "tsMeanAngleDeg": -3.049,
+    "deltaAngleDeg": 0.0469,
+    "tsWilson95": [
+      97.5,
+      100
+    ],
+    "passed": true
+  },
+  {
+    "case": "Config F + Shared Timing Delay",
+    "n": 150,
+    "dtSec": 0.0001,
+    "cppPassPct": 18.67,
+    "tsPassPct": 20,
+    "cppMeanSpeedKmh": 125.102,
+    "tsMeanSpeedKmh": 125.181,
+    "deltaSpeedPct": 0.063,
+    "cppMeanAngleDeg": -2.855,
+    "tsMeanAngleDeg": -3.165,
+    "deltaAngleDeg": 0.31,
+    "tsWilson95": [
+      14.38,
+      27.11
+    ],
+    "passed": true
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "solver": "Complete Powered 3-DOF RK4 (NumPy + SciPy)",
+  "reduced_2dof_unit_benchmark": {
+    "method": "SciPy DOP853 (rtol=1e-10)",
+    "energy_drift_pct": 2.833776946885466e-12
+  },
+  "cases": [
+    {
+      "case": "A_nom",
+      "python_rk4": {
+        "time_ms": 26.0,
+        "speed_kmh": 8.1,
+        "angle_deg": 43.076,
+        "reason": "Gate clear",
+        "pre_clip_ms": 25.9
+      },
+      "typescript_rk2": {
+        "id": "A_nom",
+        "speed_kmh": 8.101,
+        "angle_deg": 43.068,
+        "time_ms": 26,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0123,
+      "delta_angle_deg": 0.008,
+      "passed": true
+    },
+    {
+      "case": "B_nom",
+      "python_rk4": {
+        "time_ms": 92.8,
+        "speed_kmh": 124.892,
+        "angle_deg": -2.898,
+        "reason": "Gate clear",
+        "pre_clip_ms": 0.0
+      },
+      "typescript_rk2": {
+        "id": "B_nom",
+        "speed_kmh": 124.891,
+        "angle_deg": -2.898,
+        "time_ms": 92.8,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0008,
+      "delta_angle_deg": 0.0,
+      "passed": true
+    },
+    {
+      "case": "D_nom",
+      "python_rk4": {
+        "time_ms": 92.8,
+        "speed_kmh": 125.15,
+        "angle_deg": -2.901,
+        "reason": "Gate clear",
+        "pre_clip_ms": 0.0
+      },
+      "typescript_rk2": {
+        "id": "D_nom",
+        "speed_kmh": 125.209,
+        "angle_deg": -2.858,
+        "time_ms": 92.8,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0471,
+      "delta_angle_deg": 0.043,
+      "passed": true
+    },
+    {
+      "case": "E_nom",
+      "python_rk4": {
+        "time_ms": 92.9,
+        "speed_kmh": 125.157,
+        "angle_deg": -3.15,
+        "reason": "Gate clear",
+        "pre_clip_ms": 0.0
+      },
+      "typescript_rk2": {
+        "id": "E_nom",
+        "speed_kmh": 125.216,
+        "angle_deg": -3.108,
+        "time_ms": 92.9,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0471,
+      "delta_angle_deg": 0.042,
+      "passed": true
+    },
+    {
+      "case": "F_nom",
+      "python_rk4": {
+        "time_ms": 92.8,
+        "speed_kmh": 125.178,
+        "angle_deg": -2.899,
+        "reason": "Gate clear",
+        "pre_clip_ms": 0.0
+      },
+      "typescript_rk2": {
+        "id": "F_nom",
+        "speed_kmh": 125.234,
+        "angle_deg": -3.106,
+        "time_ms": 92.9,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0447,
+      "delta_angle_deg": 0.207,
+      "passed": true
+    },
+    {
+      "case": "F_ma_1_5",
+      "python_rk4": {
+        "time_ms": 93.9,
+        "speed_kmh": 129.732,
+        "angle_deg": 6.363,
+        "reason": "Gate clear",
+        "pre_clip_ms": 57.7
+      },
+      "typescript_rk2": {
+        "id": "F_ma_1_5",
+        "speed_kmh": 129.735,
+        "angle_deg": 6.434,
+        "time_ms": 93.9,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0023,
+      "delta_angle_deg": 0.071,
+      "passed": true
+    },
+    {
+      "case": "F_ma_2_79",
+      "python_rk4": {
+        "time_ms": 93.8,
+        "speed_kmh": 97.578,
+        "angle_deg": 31.145,
+        "reason": "Gate clear",
+        "pre_clip_ms": 70.5
+      },
+      "typescript_rk2": {
+        "id": "F_ma_2_79",
+        "speed_kmh": 97.568,
+        "angle_deg": 31.201,
+        "time_ms": 93.8,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0102,
+      "delta_angle_deg": 0.056,
+      "passed": true
+    },
+    {
+      "case": "F_shared_2ms",
+      "python_rk4": {
+        "time_ms": 94.8,
+        "speed_kmh": 125.01,
+        "angle_deg": -7.885,
+        "reason": "Gate clear",
+        "pre_clip_ms": 0.0
+      },
+      "typescript_rk2": {
+        "id": "F_shared_2ms",
+        "speed_kmh": 125.05,
+        "angle_deg": -8.095,
+        "time_ms": 94.9,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.032,
+      "delta_angle_deg": 0.21,
+      "passed": true
+    },
+    {
+      "case": "F_grip_wear",
+      "python_rk4": {
+        "time_ms": 92.8,
+        "speed_kmh": 125.178,
+        "angle_deg": -2.899,
+        "reason": "Gate clear",
+        "pre_clip_ms": 0.0
+      },
+      "typescript_rk2": {
+        "id": "F_grip_wear",
+        "speed_kmh": 125.237,
+        "angle_deg": -2.856,
+        "time_ms": 92.8,
+        "reason": "Pocket slip"
+      },
+      "delta_speed_pct": 0.0471,
+      "delta_angle_deg": 0.043,
+      "passed": true
+    },
+    {
+      "case": "F_thermal",
+      "python_rk4": {
+        "time_ms": 93.0,
+        "speed_kmh": 126.202,
+        "angle_deg": -2.896,
+        "reason": "Gate clear",
+        "pre_clip_ms": 29.6
+      },
+      "typescript_rk2": {
+        "id": "F_thermal",
+        "speed_kmh": 126.273,
+        "angle_deg": -3.097,
+        "time_ms": 93.1,
+        "reason": "Gate clear"
+      },
+      "delta_speed_pct": 0.0562,
+      "delta_angle_deg": 0.201,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

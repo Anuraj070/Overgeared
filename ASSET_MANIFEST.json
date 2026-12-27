@@ -1,0 +1,167 @@
+{
+  "version": "22.0.0",
+  "cadRevision": "v22-cad-r1",
+  "count": 32,
+  "assets": [
+    {
+      "path": "cad/V22_BOM.csv",
+      "bytes": 1449,
+      "sha256": "4adf9aaa74513d08cc365b25079816431777cb5e401a6e703d65edd6ecf2e5bf"
+    },
+    {
+      "path": "cad/V22_BowlingMachine.step",
+      "bytes": 663969,
+      "sha256": "73a69b04d422b640d0726c760cd2c4171e3f03223b39d53be9a8d890fd0405ad"
+    },
+    {
+      "path": "cad/V22_Fusion360.py",
+      "bytes": 3331,
+      "sha256": "a04492459c65f424159412702d8c84a09a6620b6a852cdb323cdb27ca4d1f171"
+    },
+    {
+      "path": "cad/V22_Structural.step",
+      "bytes": 357054,
+      "sha256": "2c7fe5fe6b9d8f7b5cc37e72bf8bab32c27736151609488598f6e31fa6b53b55"
+    },
+    {
+      "path": "cad/V22_arm_hollow_tube.step",
+      "bytes": 9407,
+      "sha256": "883f40e3483e19f89969d2fc4e2c6b2448969b5f469750a0ff28d7a061afc97d"
+    },
+    {
+      "path": "cad/V22_cad_manifest.json",
+      "bytes": 1697,
+      "sha256": "d7ff8832bef7a47749709df37c2e8977b11ab670b17b6255b75be90a8c6718fd"
+    },
+    {
+      "path": "cad/V22_geometry_verification.json",
+      "bytes": 2347,
+      "sha256": "b2b220b35a6008b4beb13c3d1803cab0479b0c9dbcfc088bf1fd1942db8beace"
+    },
+    {
+      "path": "cad/V22_joint_manifest.json",
+      "bytes": 954,
+      "sha256": "1c3b6f8fa64fc78c0c9d866c8e8ff7ad50b70cc02fad4320019a4f4a4e3cb21b"
+    },
+    {
+      "path": "cad/V22_mass_properties.json",
+      "bytes": 15551,
+      "sha256": "da7ca2be918ddc4670c128532b0fb34345eded0d1f7ceacc9da6094eb3cc1119"
+    },
+    {
+      "path": "public/models/v22_benchtop.glb",
+      "bytes": 85408,
+      "sha256": "1e6940323b25733cf6d281c04b49117cbc7bc3ec62d54a9d18ce1c480b5a9357"
+    },
+    {
+      "path": "public/models/v22_servo.glb",
+      "bytes": 667924,
+      "sha256": "4868bcd9d39ec89f82d5a2e66a4f9ed8008c2ae3715e25aa3e0a60f4d3759def"
+    },
+    {
+      "path": "public/models/V22_mass_properties.json",
+      "bytes": 15551,
+      "sha256": "da7ca2be918ddc4670c128532b0fb34345eded0d1f7ceacc9da6094eb3cc1119"
+    },
+    {
+      "path": "public/assets/v22/textures/ball_v22_albedo.png",
+      "bytes": 495474,
+      "sha256": "ddf8849d57213dc1ae8e82fb479485e7fe3f0ec8fcfbccb44dabf4a78e0e7d41"
+    },
+    {
+      "path": "public/assets/v22/textures/ball_v22_roughness.png",
+      "bytes": 309436,
+      "sha256": "130cf1e532a49b20209681470cb3c1018115c7638ebac259b544daa07580c6e2"
+    },
+    {
+      "path": "public/assets/v22/textures/outfield_v22_albedo.png",
+      "bytes": 1374076,
+      "sha256": "eb88e4514dc9e4bae44d7ef711b4494d8f9fbcda6cf7f05dc41b3468cc03ead4"
+    },
+    {
+      "path": "public/assets/v22/textures/outfield_v22_normal.png",
+      "bytes": 1992051,
+      "sha256": "487e637ec90aecbad88acce77104eb4396611cc7a429d40486aee41e58e69252"
+    },
+    {
+      "path": "public/assets/v22/textures/pitch_v22_balanced_albedo.png",
+      "bytes": 1978090,
+      "sha256": "f0149e7c4cf801b13ce1599477868c0de1ea7977e73e7e67c328e27aaab527d3"
+    },
+    {
+      "path": "public/assets/v22/textures/pitch_v22_damp_albedo.png",
+      "bytes": 2019380,
+      "sha256": "90c86fd2593533110bcbbd21052197abc9d4b4c00e32bb3b21ca405f2d590002"
+    },
+    {
+      "path": "public/assets/v22/textures/pitch_v22_dry_albedo.png",
+      "bytes": 1898215,
+      "sha256": "25b7179af149b1bf33b7cac7cf30590a5ede4ca2c5ad44055e4d83b5ec58a120"
+    },
+    {
+      "path": "public/assets/v22/textures/pitch_v22_dusty_albedo.png",
+      "bytes": 1886399,
+      "sha256": "2f9e1b774619a28e10f75f11ead51e6e592d3724daea1a4e7966521b9fafa9cd"
+    },
+    {
+      "path": "public/assets/v22/textures/pitch_v22_green_albedo.png",
+      "bytes": 2109653,
+      "sha256": "a915d3dca0a30186bf706f286e9feb62abd887ea1ba8193a7dccd545b91b0744"
+    },
+    {
+      "path": "public/assets/v22/textures/pitch_v22_hard_albedo.png",
+      "bytes": 1937725,
+      "sha256": "972ebbb60d838b5e64f801459aacd98975783dc3ba62f4e97cde156dc8d91b4a"
+    },
+    {
+      "path": "ansys/A_loads.csv",
+      "bytes": 110245,
+      "sha256": "f09f716a4660c3249f087927cc79860fdb03c53e2512b4bcc6823afaf4140926"
+    },
+    {
+      "path": "ansys/B_loads.csv",
+      "bytes": 136453,
+      "sha256": "407922c1ca6c63e7d939cad89fcf3ec5d06d50841a8d6727406c9a5f4ab7d14a"
+    },
+    {
+      "path": "ansys/D_loads.csv",
+      "bytes": 136349,
+      "sha256": "cdb9e0fcccc491776a3ad29e39729b07ca8ba413303c1570f6b9776ac86c824f"
+    },
+    {
+      "path": "ansys/E_loads.csv",
+      "bytes": 136421,
+      "sha256": "31d873fe553e48b0559d20a1cf94d022a89d6c6208c47f46cf2df43778f46ec6"
+    },
+    {
+      "path": "ansys/F_loads.csv",
+      "bytes": 136501,
+      "sha256": "9fb25b3004da96806ca769cf5645f3b69b32e150852cd57db6efda39ac078ab5"
+    },
+    {
+      "path": "reports/V22_Engineering_Report.pdf",
+      "bytes": 3351975,
+      "sha256": "9c3195a6222572b12c85b37ba4ab2f13ddc8d8e78354c3bd9c7ea51dc3c4b10c"
+    },
+    {
+      "path": "reports/V22_Presentation_Deck.pdf",
+      "bytes": 4466852,
+      "sha256": "a0ff91b87b2115fee26228d8798d728527dce518b36db9c0263ce8f77b8183c2"
+    },
+    {
+      "path": "reports/v22_controller_study.json",
+      "bytes": 39652,
+      "sha256": "56085710680642451a08fb2062b40dd8e4998fc3799393f434597d672f9445fa"
+    },
+    {
+      "path": "python/v22_independent_verification.json",
+      "bytes": 20005,
+      "sha256": "bd9bff60c9d5ace37a0ff5f59d57693e4905d7a3eff5c681db4b754c9ca314af"
+    },
+    {
+      "path": "cpp/v22_cpp_crosscheck.json",
+      "bytes": 1527,
+      "sha256": "0fe664ccbbefca4907e44f04996fa76abf2a6e811e128e96d5a6eda3e1cab045"
+    }
+  ]
+}

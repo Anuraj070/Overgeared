@@ -1,0 +1,65 @@
+{
+  "cadRevision": "v22-cad-r1",
+  "kernel": "OpenCASCADE (build123d 0.15.0 import_step re-import)",
+  "generatedAt": "2026-12-27T12:31:41.434339+00:00",
+  "bowlingMachineStep": "cad/V22_BowlingMachine.step",
+  "structuralStepFile": "cad/V22_Structural.step",
+  "armStepFile": "cad/V22_arm_hollow_tube.step",
+  "measured": {
+    "armSolidCount": 1,
+    "armBoundingBoxMm": [
+      40.0,
+      40.0,
+      710.0
+    ],
+    "armVolumeMm3": 169520.34,
+    "armCrossSectionAreaMm2": 238.761,
+    "armMassKg_Al6061": 0.457705,
+    "armComMm": [
+      0.0,
+      0.0,
+      1805.0
+    ],
+    "armInertiaY_kgm2": 0.01931027,
+    "structuralSolidCount": 20,
+    "fullAssemblySolidCount": 48,
+    "minGuardSwingClearanceMm": 360.0,
+    "solidBarMassOverHollowRatio": 6.701
+  },
+  "expectedAnalytical": {
+    "armVolumeMm3": 169520.34,
+    "armCrossSectionAreaMm2": 238.761,
+    "armMassKg_Al6061": 0.457705,
+    "armSecondMomentAreaM4": 4.3215748542781214e-08
+  },
+  "errorsPct": {
+    "volumeErrPct": 0.0,
+    "massErrPct": 0.0,
+    "areaErrPct": 0.0
+  },
+  "hashes": {
+    "v22BowlingMachineStepSha256": "73a69b04d422b640d0726c760cd2c4171e3f03223b39d53be9a8d890fd0405ad",
+    "v22StructuralStepSha256": "2c7fe5fe6b9d8f7b5cc37e72bf8bab32c27736151609488598f6e31fa6b53b55",
+    "v22ArmStepSha256": "883f40e3483e19f89969d2fc4e2c6b2448969b5f469750a0ff28d7a061afc97d",
+    "v22FusionScriptSha256": "a04492459c65f424159412702d8c84a09a6620b6a852cdb323cdb27ca4d1f171",
+    "v22ServoGlbSha256": "4868bcd9d39ec89f82d5a2e66a4f9ed8008c2ae3715e25aa3e0a60f4d3759def",
+    "v22BenchtopGlbSha256": "1e6940323b25733cf6d281c04b49117cbc7bc3ec62d54a9d18ce1c480b5a9357",
+    "v21StructuralStepSha256": "93da2207aa22db621705cafde878eb7ffc2a8d73fab49997df3798daf597cd39"
+  },
+  "stepGeometrySha256": "2c7fe5fe6b9d8f7b5cc37e72bf8bab32c27736151609488598f6e31fa6b53b55",
+  "armStepSha256": "883f40e3483e19f89969d2fc4e2c6b2448969b5f469750a0ff28d7a061afc97d",
+  "checks": {
+    "single_hollow_solid": true,
+    "bbox_od_match": true,
+    "bbox_length_match": true,
+    "volume_within_0_1_pct": true,
+    "mass_within_0_1_pct": true,
+    "area_within_0_1_pct": true,
+    "is_truly_hollow_not_solid_bar": true,
+    "distinct_from_v21_step": true,
+    "guard_clearance_gt_280mm": true,
+    "structural_multi_solid": true,
+    "full_assembly_rich_solids": true
+  },
+  "allPassed": true
+}

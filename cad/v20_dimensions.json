@@ -1,0 +1,57 @@
+{
+  "cadRevision": "v20-cad-r1",
+  "unitSystem": "mm_kg_input_SI_export",
+  "shoulderAxisHeightMm": 1450.0,
+  "arm": {
+    "name": "ARM_HollowTube_710mm_Al6061",
+    "shape": "hollow_circular_cylinder",
+    "material": "Al 6061-T6",
+    "densityKgM3": 2700.0,
+    "outerDiameterMm": 40.0,
+    "innerDiameterMm": 36.0,
+    "wallThicknessMm": 2.0,
+    "lengthMm": 710.0,
+    "zStartMm": 1450.0,
+    "expectedMassKg": 0.457705,
+    "expectedAreaMm2": 238.761042,
+    "expectedVolumeMm3": 169520.3396,
+    "expectedSecondMomentM4": 4.3215748e-8
+  },
+  "wrist": {
+    "lengthMm": 90.0,
+    "effectiveMassKg": 0.17,
+    "zStartMm": 2160.0
+  },
+  "thumbGate": {
+    "lengthMm": 54.0,
+    "widthMm": 34.0,
+    "effectiveMassKg": 0.032805,
+    "hingeLocalMm": [24.0, 0.0, 52.0]
+  },
+  "ball": {
+    "diameterMm": 72.0,
+    "radiusMm": 36.0,
+    "massKg": 0.16
+  },
+  "shaft": {
+    "material": "AISI 4140",
+    "densityKgM3": 7850.0,
+    "diameterMm": 35.0,
+    "lengthMm": 340.0,
+    "yCenterMm": -125.0
+  },
+  "baseplate": {
+    "widthMm": 960.0,
+    "depthMm": 780.0,
+    "thicknessMm": 28.0,
+    "zBottomMm": 32.0
+  },
+  "driveMotor": {
+    "model": "Mitsubishi HG-JR703",
+    "widthMm": 176.0,
+    "heightMm": 176.0,
+    "lengthMm": 342.5,
+    "rotorInertiaKgM2": 0.00433,
+    "pulleyRatio": 6.0
+  }
+}

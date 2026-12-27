@@ -1,0 +1,226 @@
+{
+  "softwareVersion": "24.0.0",
+  "goalKmh": 125,
+  "uncertainty": {
+    "jitterRangeMs": 2,
+    "armMassPct": 10,
+    "wristMassPct": 15,
+    "thumbMassPct": 0,
+    "ballMassRangeKg": 0.0025,
+    "lagRangeMs": 0.5,
+    "flickRangeMs": 2,
+    "retentionRangeN": 70,
+    "leverRangeMm": 2,
+    "etaRange": 0.04,
+    "gripRange": 0.13,
+    "aimYawDegRange": 0.18,
+    "cdRange": 0,
+    "corRange": 0,
+    "muRange": 0,
+    "windXRangeMs": 0,
+    "windRangeMs": 0,
+    "spinRangeRadS": 0
+  },
+  "rows": [
+    {
+      "name": "Nominal \u00b12 ms",
+      "configKey": "F",
+      "controllerId": "local_predictive",
+      "seed": 24077,
+      "n": 1000,
+      "faultModel": {
+        "sharedTimingDelay": false,
+        "unpredictableSeparationShift": false,
+        "gripWear": false,
+        "motorThermalDerate": false,
+        "extraSensorLagMs": 0,
+        "encoderNoiseMult": 1
+      },
+      "releasePct": 100,
+      "combined": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "delivery": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "motor": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "thermal": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "fullCycle": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "meanSpeedKmh": 125.25087490179769,
+      "flightEvaluated": true,
+      "landingPct": 100,
+      "wicketPct": 100
+    },
+    {
+      "name": "Nominal \u00b12 ms",
+      "configKey": "F",
+      "controllerId": "phase_locked",
+      "seed": 24077,
+      "n": 10000,
+      "faultModel": {
+        "sharedTimingDelay": false,
+        "unpredictableSeparationShift": false,
+        "gripWear": false,
+        "motorThermalDerate": false,
+        "extraSensorLagMs": 0,
+        "encoderNoiseMult": 1
+      },
+      "releasePct": 100,
+      "combined": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "delivery": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "motor": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "thermal": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "fullCycle": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "meanSpeedKmh": 125.21115626516598,
+      "flightEvaluated": true,
+      "landingPct": 100,
+      "wicketPct": 100
+    },
+    {
+      "name": "Shared timing delay",
+      "configKey": "F",
+      "controllerId": "local_predictive",
+      "seed": 24077,
+      "n": 1000,
+      "faultModel": {
+        "sharedTimingDelay": true,
+        "unpredictableSeparationShift": false,
+        "gripWear": false,
+        "motorThermalDerate": false,
+        "extraSensorLagMs": 0,
+        "encoderNoiseMult": 1
+      },
+      "releasePct": 18.3,
+      "combined": {
+        "count": 183,
+        "pct": 18.3,
+        "lowerPct": 16.02628411689056,
+        "upperPct": 20.816332371093623
+      },
+      "delivery": {
+        "count": 121,
+        "pct": 12.1,
+        "lowerPct": 10.222378228921011,
+        "upperPct": 14.267690064284052
+      },
+      "motor": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "thermal": {
+        "count": 1000,
+        "pct": 100,
+        "lowerPct": 99.6173241514445,
+        "upperPct": 100
+      },
+      "fullCycle": {
+        "count": 183,
+        "pct": 18.3,
+        "lowerPct": 16.02628411689056,
+        "upperPct": 20.816332371093623
+      },
+      "meanSpeedKmh": 125.1912380819369,
+      "flightEvaluated": true,
+      "landingPct": 12.1,
+      "wicketPct": 80.4
+    },
+    {
+      "name": "Shared timing delay",
+      "configKey": "F",
+      "controllerId": "phase_locked",
+      "seed": 24077,
+      "n": 10000,
+      "faultModel": {
+        "sharedTimingDelay": true,
+        "unpredictableSeparationShift": false,
+        "gripWear": false,
+        "motorThermalDerate": false,
+        "extraSensorLagMs": 0,
+        "encoderNoiseMult": 1
+      },
+      "releasePct": 100,
+      "combined": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "delivery": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "motor": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "thermal": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "fullCycle": {
+        "count": 10000,
+        "pct": 100,
+        "lowerPct": 99.96160016293234,
+        "upperPct": 100
+      },
+      "meanSpeedKmh": 125.21115626516598,
+      "flightEvaluated": true,
+      "landingPct": 100,
+      "wicketPct": 100
+    }
+  ]
+}

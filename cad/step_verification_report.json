@@ -1,0 +1,50 @@
+{
+  "cadRevision": "v21-cad-r1",
+  "kernel": "OpenCASCADE (build123d.import_step re-import)",
+  "armStepFile": "cad/V21_servo_arm_hollow_tube.step",
+  "structuralStepFile": "cad/V21_servo_structural.step",
+  "measured": {
+    "armSolidCount": 1,
+    "armBoundingBoxMm": [
+      40.0,
+      40.0,
+      710.0
+    ],
+    "armVolumeMm3": 169520.34,
+    "armCrossSectionAreaMm2": 238.761,
+    "armMassKg_Al6061": 0.457705,
+    "armComMm": [
+      0.0,
+      0.0,
+      1805.0
+    ],
+    "armInertiaY_kgm2": 0.01931027,
+    "assemblySolidCount": 10,
+    "solidBarMassOverHollowRatio": 6.701
+  },
+  "expectedAnalytical": {
+    "armVolumeMm3": 169520.34,
+    "armCrossSectionAreaMm2": 238.761,
+    "armMassKg_Al6061": 0.457705,
+    "armSecondMomentAreaM4": 4.3215748542781155e-08,
+    "armInertiaY_kgm2": 0.01931027
+  },
+  "errorsPct": {
+    "volumeErrPct": 0.0,
+    "massErrPct": 0.0,
+    "areaErrPct": 0.0
+  },
+  "checks": {
+    "single_hollow_solid": true,
+    "bbox_od_match": true,
+    "bbox_length_match": true,
+    "volume_within_0_1_pct": true,
+    "mass_within_0_1_pct": true,
+    "area_within_0_1_pct": true,
+    "is_truly_hollow_not_solid_bar": true,
+    "assembly_multi_solid_count": true
+  },
+  "allPassed": true,
+  "stepGeometrySha256": "93da2207aa22db621705cafde878eb7ffc2a8d73fab49997df3798daf597cd39",
+  "armStepSha256": "6f5c7860904613d42072333844cf7b78805fa52b08cec5d443fb6e7df86d7044"
+}

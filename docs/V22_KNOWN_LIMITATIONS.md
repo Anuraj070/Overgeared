@@ -1,0 +1,10 @@
+# BowlingLab V22 — Known Limitations & External Dependencies
+
+- **ANSYS Mechanical FEA (`PENDING`):** ANSYS / MAPDL is not installed in this environment. No FEA stresses, mode shapes, mesh convergence, or fatigue life values are fabricated. Closed-form analytical hollow-cylinder beam checks are labelled `CALCULATED` / `ANALYTICAL`, and `structurallyVerified` stays `false` until genuine ANSYS results pass the SHA-256 strict validator.
+- **Autodesk Fusion 360 Desktop (`UNEXECUTED`):** Fusion 360 desktop is not installed locally. Native parametric script `cad/V22_Fusion360.py` is syntax-verified (`py_compile`), while real B-Rep STEP geometry (`V22_BowlingMachine.step`, `V22_Structural.step`, `V22_arm_hollow_tube.step`) and browser GLBs (`v22_servo.glb`, `v22_benchtop.glb`) are generated directly by **OpenCASCADE (`build123d 0.15.0`)**.
+- **Blender (`NOT INSTALLED`):** Architectural stadium & seated-human GLBs are generated procedurally using `trimesh`, `pygltflib`, `NumPy`, and `Pillow` (100% original project assets).
+- **Motor Winding Resistance & Thermal Constants:** Mitsubishi MELSERVO-J4 catalogs omit phase resistance and lumped casing thermal capacitance/time-constant for custom bowling cycles; these values are explicitly labelled **`ASSUMED`** / **`UNVERIFIED`** in `src/actuators/motorDatabase.ts` and `src/validation/parameterDatabase.ts`.
+- **Aerodynamic Seam Swing:** Lateral seam swing (`seamSwingCoeff`) and spin decay are empirical reduced-order models, not CFD-resolved fluid simulations.
+- **Config C (HIJ 2021 Spring Machine):** Literature launch-speed reference (`80 mph ≈ 128.75 km/h`) only; spring-cam dynamics are not independently solved and Config C is never awarded a simulated `PASS`.
+- **Physical Hardware Validation (`NOT BUILT`):** Zero experimental strain-gauge, encoder, or high-speed camera measurements of the proposed servo rig exist yet. All simulation results remain predictive engineering estimates pending prototyping.
+- **Browser Graphics Benchmark Scope:** Measured in headless/webview Chromium on macOS Apple Silicon; GPU performance on integrated Windows laptops or mobile Safari may differ.
