@@ -1,12 +1,31 @@
 .venv
 .git
-cad
+node_modules
+dist
 cpp
 python
 ansys
 docs
 documentation
-reports
 tests
 *.md
 !README.md
+
+# Exclude large CAD binaries from Vercel upload, keep JSON manifests imported by src/
+cad/*
+!cad/V26_geometry_verification.json
+!cad/V26_cad_manifest.json
+
+# Exclude large PDF/HTML reports from Vercel upload, keep JSON datasets imported by src/
+reports/*
+!reports/v24_paired.json
+!reports/v24_robustness.json
+!reports/v24_combined_1000.json
+!reports/v24_thermal_envelope.json
+
+# Exclude legacy unused GLB files from Vercel bundle
+public/models/v19_*.glb
+public/models/v20_*.glb
+public/models/v22_*.glb
+public/models/v23_*.glb
+public/models/v24_*.glb
