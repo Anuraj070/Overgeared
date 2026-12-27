@@ -2,6 +2,7 @@
 
 Interactive 3-DOF anthropometric cricket bowling machine simulation, native **Autodesk Fusion 360** parametric B-Rep CAD inspection workbench, coupled multibody forward-dynamics solver, and Monte Carlo robustness platform.
 
+**Live Demo (Vercel):** https://overgeared-ebon.vercel.app  
 **Research Reference:** Bickramdass, Persad & Loutan Jr., *HighTech and Innovation Journal* (2021), [DOI: 10.28991/HIJ-2021-02-02-04](https://hightechjournal.org/index.php/HIJ/article/view/76) *(Configuration C remains strictly a published literature speed reference, never misrepresented as a solved result).*
 
 ---
