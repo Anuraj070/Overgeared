@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import './styles/fonts.css';
 import './styles/stadium.css';
 import './styles/workspaces.css';
 import App from './App';

@@ -9,11 +9,11 @@ interface PerformanceDiagnosticsModalProps {
 }
 
 const PRESETS: { id: GraphicsPresetId; label: string; desc: string }[] = [
-  { id: 'auto', label: 'Auto', desc: 'Adaptive DPR scaling based on measured FPS' },
-  { id: 'low', label: 'Low', desc: '1.0× DPR, crisp essentials, lowest GPU load' },
-  { id: 'medium', label: 'Medium', desc: '1.5× DPR, shadows & PBR reflections (default)' },
-  { id: 'high', label: 'High', desc: '2.0× DPR, 2048 px shadows & full stadium crowd' },
-  { id: 'ultra', label: 'Ultra', desc: 'Native DPR cap, 2048 px shadow map, full detail' },
+  { id: 'auto', label: 'Auto', desc: 'Matches your screen density and view size' },
+  { id: 'low', label: 'Low', desc: '1× resolution, lowest GPU load' },
+  { id: 'medium', label: 'Medium', desc: 'Up to 2× resolution with shadows (default)' },
+  { id: 'high', label: 'High', desc: 'Up to 2.25× resolution with detailed shadows' },
+  { id: 'ultra', label: 'Ultra', desc: 'Up to 3× resolution with maximum shadow detail' },
 ];
 
 export const PerformanceDiagnosticsModal: React.FC<PerformanceDiagnosticsModalProps> = ({
@@ -29,7 +29,7 @@ export const PerformanceDiagnosticsModal: React.FC<PerformanceDiagnosticsModalPr
           <div>
             <strong style={{ fontSize: 15 }}>Performance &amp; WebGL Diagnostics</strong>
             <div style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 400 }}>
-              Live renderer telemetry sampled directly from Three.js `renderer.info` and the physics engine.
+              The render resolution depends on the view size and display density.
             </div>
           </div>
           <button className="v20-btn v20-btn-sm" onClick={onClose}>Close</button>
@@ -100,7 +100,7 @@ export const PerformanceDiagnosticsModal: React.FC<PerformanceDiagnosticsModalPr
                   onClick={() => onChangePreset(p.id)}
                 >
                   <span>{p.label}</span>
-                  <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--text-secondary)' }}>{p.desc}</span>
+                  <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--text-secondary)', whiteSpace: 'normal', textAlign: 'right' }}>{p.desc}</span>
                 </button>
               ))}
             </div>

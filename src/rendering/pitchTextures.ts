@@ -316,23 +316,28 @@ export function createCricketBallPBR(): {
 
 export function createLedBoardTexture(label: string, accentHex = '#c5f82a'): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 128;
+  c.width = 2048;
+  c.height = 384;
   const ctx = c.getContext('2d')!;
   ctx.fillStyle = '#090e14';
-  ctx.fillRect(0, 0, 1024, 128);
+  ctx.fillRect(0, 0, c.width, c.height);
   ctx.fillStyle = accentHex;
-  ctx.fillRect(0, 0, 1024, 6);
-  ctx.fillRect(0, 122, 1024, 6);
-  ctx.fillStyle = '#f5f7fa';
-  ctx.font = '700 44px Inter, sans-serif';
+  ctx.fillRect(0, 0, c.width, 14);
+  ctx.fillRect(0, c.height - 14, c.width, 14);
+  // Each instanced board has its own full UV range. Fit one sign per board.
+  const [title, ...rest] = label.split('·').map(part => part.trim()).filter(Boolean);
+  const detail = rest.join('  ·  ');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, 512, 66);
+  fitCanvasText(ctx, title, c.width - 80, 174, 32, '800', 'Saira, sans-serif');
+  ctx.fillText(title, c.width / 2, detail ? 134 : c.height / 2);
+  if (detail) {
+    ctx.fillStyle = '#f5f7fa';
+    fitCanvasText(ctx, detail, c.width - 80, 100, 24, '650', 'Inter, sans-serif');
+    ctx.fillText(detail, c.width / 2, 289);
+  }
   const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.ClampToEdgeWrapping;
-  tex.repeat.set(8, 1);
+  tex.anisotropy = 4;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -349,11 +354,13 @@ export function createScoreboardTexture(data: {
   overBalls?: string[];
 }): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 512;
+  c.width = 2048;
+  c.height = 1024;
   const ctx = c.getContext('2d')!;
+  ctx.scale(2, 2);
   updateScoreboardCanvas(ctx, data);
   const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 4;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -405,12 +412,12 @@ export function updateScoreboardCanvas(
   ctx.fillStyle = '#c5f82a';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  fitCanvasText(ctx, 'BOWLINGLAB V26  ·  STADIUM TELEMETRY', 600, 31, 18, '800', 'Inter, sans-serif');
+  fitCanvasText(ctx, 'BOWLINGLAB V26  ·  STADIUM TELEMETRY', 600, 31, 18, '800', 'Saira, sans-serif');
   ctx.fillText('BOWLINGLAB V26  ·  STADIUM TELEMETRY', 34, 51);
   ctx.fillStyle = '#54c8ff';
   ctx.textAlign = 'right';
   const hdrRight = `CONFIG ${data.configKey}  |  BALL #${data.deliveryNum}`;
-  fitCanvasText(ctx, hdrRight, 340, 26, 16, '700', 'monospace');
+  fitCanvasText(ctx, hdrRight, 340, 26, 16, '700', '"JetBrains Mono", monospace');
   ctx.fillText(hdrRight, 988, 51);
 
   // Speed Hero (left column strictly clamped inside x=40..490!)
@@ -421,7 +428,7 @@ export function updateScoreboardCanvas(
   ctx.fillText('RELEASE SPEED', 44, 140);
   ctx.fillStyle = '#c5f82a';
   const spdText = data.speedKmh.replace(/\s*km\/h/i, '');
-  fitCanvasText(ctx, spdText, 430, 108, 46, '800', 'monospace');
+  fitCanvasText(ctx, spdText, 430, 108, 46, '760', 'Saira, sans-serif');
   ctx.fillText(spdText, 42, 246);
   ctx.fillStyle = '#96a6b8';
   ctx.font = '700 26px Inter, sans-serif';
@@ -438,7 +445,7 @@ export function updateScoreboardCanvas(
     ctx.font = '700 17px Inter, sans-serif';
     ctx.fillText(label, x + 16, y + 32);
     ctx.fillStyle = color;
-    fitCanvasText(ctx, val, 200, 34, 18, '700', 'monospace');
+    fitCanvasText(ctx, val, 200, 34, 18, '700', '"JetBrains Mono", monospace');
     ctx.fillText(val, x + 16, y + 82);
   };
 
@@ -461,7 +468,7 @@ export function updateScoreboardCanvas(
     ? `OVER: ${data.overBalls.join('  ·  ')}`
     : '20.12 m MCC PITCH  ·  SIMULATION-FIRST PHYSICS DATA';
   ctx.fillStyle = '#54c8ff';
-  fitCanvasText(ctx, subLine, 900, 20, 14, '700', 'monospace');
+  fitCanvasText(ctx, subLine, 900, 20, 14, '700', '"JetBrains Mono", monospace');
   ctx.fillText(subLine, 64, 452);
 }
 

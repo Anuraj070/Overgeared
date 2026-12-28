@@ -1,6 +1,11 @@
 // Offline Plotly.js UMD client helper — loaded via <script src="./plotly.min.js"> in index.html
 // Avoids Rollup/Vite ESM TDZ crash ("Cannot access 'Z' before initialization") on plotly.js-dist-min.
 
+// A fixed layout and 3× raster scale keep chart labels legible in large PNGs.
+export const plotPng = { width: 1200, height: 620, scale: 3 };
+export const plotConfig = { responsive: true, displaylogo: false, toImageButtonOptions: plotPng };
+export const plotFont = { family: 'Inter, Arial, sans-serif', size: 12 };
+
 export interface PlotlyInstance {
   react: (
     root: HTMLElement | string,

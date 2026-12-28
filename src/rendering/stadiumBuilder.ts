@@ -526,6 +526,8 @@ export function buildCricketStadium(): StadiumRig {
     presetLabel: 'Good Length',
   };
   const scoreboardTexture = trackT(createScoreboardTexture(sbData));
+  // Playback supplies a packet every frame, but the visible values change only at delivery events.
+  let lastScoreboard = JSON.stringify(sbData);
   const scoreboardCanvasCtx = (scoreboardTexture.image as HTMLCanvasElement).getContext('2d')!;
   const sbGroup = new THREE.Group();
   sbGroup.name = 'Grandstand_Scoreboard_V26';
@@ -748,6 +750,9 @@ export function buildCricketStadium(): StadiumRig {
     scoreboardTexture,
     scoreboardCanvasCtx,
     updateScoreboard: (data: ScoreboardData) => {
+      const next = JSON.stringify(data);
+      if (next === lastScoreboard) return;
+      lastScoreboard = next;
       updateScoreboardCanvas(scoreboardCanvasCtx, data);
       scoreboardTexture.needsUpdate = true;
     },

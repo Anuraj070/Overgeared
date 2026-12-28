@@ -4,7 +4,7 @@
 .simple:not([data-workspace="simulation"]) .v20-top-actions button,
 .simple:is([data-workspace="research"],[data-workspace="compare"]) .v20-top-actions {display:none}
 .simple :is(.machine-view,.engineering-view,.v20-research) .v20-card-title {
-  font-size:14px;letter-spacing:0;text-transform:none;color:var(--text-primary);flex-wrap:wrap;gap:6px
+  font-size:16px;letter-spacing:-.015em;text-transform:none;color:var(--text-primary);flex-wrap:wrap;gap:6px
 }
 .simple :is(.machine-view,.engineering-view,.v20-research) .v20-card {flex-shrink:0;padding:16px;box-shadow:none}
 .tool-details {border:1px solid var(--border);border-radius:8px;margin-block:10px;background:var(--bg-charcoal);padding:0 12px}
@@ -12,6 +12,7 @@
 .tool-details summary {cursor:pointer;font-weight:550;padding:12px 0;font-size:13px;color:var(--text-secondary)}
 .tool-details summary:hover,.tool-details[open] summary {color:var(--text-primary)}
 .tool-details summary::marker {color:var(--accent-ice)}
+.simple .machine-view .v20-panel-hdr {font-size:17px}
 .simple .machine-view {display:grid!important;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr;gap:12px;padding:14px}
 .machine-tools {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .simple .machine-view main,.simple .machine-view aside {border:1px solid var(--border);border-radius:10px}
@@ -22,7 +23,7 @@
 .simple .machine-view[data-panel="Parts"] .v20-sidebar-left .v20-card,
 .simple .machine-view[data-panel="Inspect"] .v20-sidebar-left .v20-panel-scroll>div:first-child {display:none!important}
 .simple .machine-view .v20-sidebar-left .v20-panel-scroll>div:first-child {gap:8px!important}
-.simple .machine-view [role="button"] {padding-block:4px}
+.simple .machine-view [role="button"] {padding-block:3px;letter-spacing:-.01em}
 .simple .machine-view [role="button"]:hover {color:var(--accent-ice)}
 .simple .machine-view [role="button"]~button {padding:5px 7px!important}
 .simple .engineering-view {padding:12px;gap:10px}
@@ -36,8 +37,9 @@
 .simple .engineering-view .v20-panel-scroll {padding:12px}
 .simple .v20-research>div:first-child {background:transparent!important;flex-shrink:0}
 .simple .experiment-setup {width:min(100%,1080px);margin:18px auto;padding:24px!important}
-.simple .experiment-setup .v20-card-title {font-size:20px;margin-bottom:22px}
-.simple .experiment-setup .v20-grid-3 {margin-bottom:20px;gap:16px}
+.simple .experiment-setup .v20-card-title {font-size:24px;margin-bottom:22px}
+.simple .experiment-setup .v20-grid-3 {margin-bottom:20px;gap:16px;grid-template-columns:1.19fr .92fr 1fr}
+.simple .experiment-setup select {text-overflow:ellipsis}
 .simple .experiment-setup .v20-grid-3 input {min-width:0;width:100%}
 .simple .experiment-setup .v20-grid-3>div:last-child {grid-template-columns:1.5fr 1fr 1fr!important}
 .simple .experiment-setup .v20-grid-3>div:last-child>div {min-width:0}
@@ -59,7 +61,7 @@
 .simple .compare-scenes {margin:12px 14px;gap:12px!important;background:transparent!important;min-height:160px!important}
 .simple .compare-scenes>div {border-radius:10px;border:1px solid var(--border)}
 .simple .compare-results {max-height:42%!important;padding:0 14px 12px!important;background:transparent!important}
-.simple .compare-results th {text-transform:none;letter-spacing:0;font-size:12px}
+.simple .compare-results th {text-transform:none;letter-spacing:0;font:650 15px var(--font-display)}
 .simple .compare-results td {padding:10px 12px}
 .simple .compare-results tr:hover {background:var(--bg-graphite)}
 @media(max-width:1160px){
@@ -93,7 +95,7 @@
  .simple .v20-research-body {padding:8px}
  .simple .experiment-setup {margin:0;padding:12px!important}
  .simple .experiment-setup .v20-grid-3 {grid-template-columns:1fr;gap:10px}
- .simple .experiment-setup .v20-card-title {font-size:16px;margin-bottom:12px}
+ .simple .experiment-setup .v20-card-title {font-size:18px;margin-bottom:12px}
  .simple .experiment-setup .v20-grid-3 :is(input,select) {padding:7px!important}
  .simple .experiment-setup .v20-btn-bowl {padding:9px 14px}
  .simple .compare-tools {padding:8px!important}

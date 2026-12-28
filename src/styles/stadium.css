@@ -23,6 +23,7 @@
   --status-err: #ff5263;
   --status-err-bg: rgba(255, 82, 99, 0.15);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Saira', var(--font-sans);
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -66,7 +67,22 @@ html, body, #root {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.45;
+  font-kerning: normal;
   -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font-family: var(--font-sans); }
+button, select { letter-spacing: -0.01em; }
+button, select, input, .v20-table, .v20-badge {
+  font-variant-numeric: tabular-nums;
+}
+.v20-panel-hdr, .v25-pane-title strong, .v20-card-title, .workbench-title strong {
+  font-family: var(--font-display);
+  font-weight: 680;
+  line-height: 1.25;
+}
+.v20-card-title .v20-badge:not(.mono), .v20-panel-hdr button {
+  font-family: var(--font-sans);
 }
 
 .mono {
@@ -137,15 +153,18 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   min-width: fit-content;
 }
 .v20-brand-name {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1;
+  font: italic 790 19px/1.1 var(--font-display);
+  letter-spacing: -0.018em;
+  white-space: nowrap;
 }
+.v20-brand-name span { color: var(--accent-lime); font-weight: 700; }
+.simple .v20-brand-name { font-size: clamp(18px, 1.55vw, 24px); }
+.simple .v20-brand { gap: 8px; }
+.simple .v20-brand svg { width: 30px; height: 30px; }
 .v20-brand-edition {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.085em;
   color: var(--accent-lime);
   margin-top: 2px;
 }
@@ -207,11 +226,13 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .v20-btn:hover:not(:disabled) { background: var(--bg-elevated); border-color: var(--text-muted); }
 .v20-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 .v20-btn-bowl {
+  font-family: var(--font-display);
+  line-height: 1.2;
   background: var(--accent-lime);
   border-color: var(--accent-lime);
   color: #080c10;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 735;
+  letter-spacing: 0.04em;
   padding: 8px 20px;
 }
 .v20-btn-bowl:hover:not(:disabled) { background: #d4ff4d; border-color: #d4ff4d; }
@@ -295,7 +316,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   margin: 4px 0 8px;
 }
 .v20-bc-speed {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 32px;
   font-weight: 800;
   line-height: 1;
@@ -427,9 +448,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   border-radius: 6px;
   padding: 8px 10px;
 }
-.v20-kpi-l { font-size: 11.5px; color: var(--text-secondary); }
-.v20-kpi-v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.v20-kpi-u { font-size: 12px; color: var(--text-secondary); margin-left: 3px; font-weight: 500; }
+.v20-kpi-l { font-size: 12px; font-weight: 550; color: var(--text-secondary); }
+.v20-kpi-v { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.025em; font-weight: 680; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.v20-kpi-u { font-family: var(--font-sans); letter-spacing: 0; font-size: 12px; color: var(--text-secondary); margin-left: 3px; font-weight: 500; }
 
 /* Tabs */
 .v20-tabs {
@@ -653,7 +674,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .v25-stage-caption .v25-phase{color:#c5f82a;border-color:#687d32;font-weight:700}
 .v26-guided-banner{position:absolute;left:10px;right:10px;bottom:24px;background:rgba(11,17,24,.94);border:1px solid var(--accent-ice);border-radius:7px;padding:7px 10px;z-index:6;font-size:11.5px;color:var(--text-primary)}
 .v26-guided-banner p{margin:3px 0 0;color:var(--text-secondary);font-size:11px}
-.v25-stage-hint{position:absolute;bottom:5px;text-align:center;width:100%;font-size:9.5px;color:var(--text-secondary);pointer-events:none;opacity:.82}
+.v25-stage-hint{position:absolute;bottom:5px;text-align:center;width:max-content;max-width:96%;left:50%;transform:translateX(-50%);
+  font-size:10px;color:white;background:#10161ccc;padding:2px 7px;border-radius:5px;pointer-events:none}
 .v25-motion-panel{padding:7px 10px 6px;border-top:1px solid var(--border);flex:none;background:var(--bg-charcoal);min-width:0;max-width:100%;overflow:hidden}
 .v25-motion-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px;min-width:0}.v25-motion-head strong{font-size:11.5px;white-space:nowrap}.v25-motion-head span,.v25-note{font-size:10px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .v25-motion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
@@ -703,7 +725,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   .v20-float-drawer{left:8px;right:8px;width:auto}
 }
 @media(max-width:520px){
-  .v20-brand-name{font-size:13px}
+  .v20-brand-name,.simple .v20-brand-name{font-size:16px}
+  .simple .v20-brand svg{width:24px;height:24px}
   .v20-nav-btn{padding:4px 7px;font-size:11.5px}
   .v20-btn-bowl{padding:6px 12px;font-size:12px}
   .v25-motion-grid{grid-template-columns:1fr}
@@ -727,34 +750,35 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   .v25-view-tabs,.v20-timeline-pins,.dock-loop,.v26-dock-camera,.v20-sim-dock button[title^="Step"]) {display:none}
 .simple .v20-topbar {padding:8px 18px;height:auto;min-height:60px}
 .simple .v20-nav {background:transparent;border:0;gap:3px}
-.simple .v20-nav-btn {font-size:13px;padding:9px 12px}
+.simple .v20-nav-btn {font-size:14px;padding:9px 12px;letter-spacing:-.02em;font-weight:560}
+.simple .v20-nav-btn.active {font-weight:670}
 .simple .v20-nav-btn.active,.simple .v25-tab.active {background:var(--bg-elevated);color:var(--text-primary)}
 .simple .v25-layoutbar {background:transparent;border:0;padding:14px 18px;justify-content:flex-start}
 .quick-preset {color:var(--text-secondary);font-weight:500;font-size:13px;margin-right:auto}
 .simple .v25-layout-switch {background:var(--bg-charcoal);padding:3px;border-radius:9px}
 .simple .v25-tab {background:transparent;border:0;font-size:13px;padding:7px 13px}
-.simple .v20-select,.simple .v20-btn-sm {font-size:13px;padding:7px 10px;border-radius:7px}
+.simple .v20-select,.simple .v20-btn-sm {font-size:13.5px;padding:7px 10px;border-radius:7px}
 .simple .v25-views {padding:0 16px 12px}
 .simple .v26-split-divider {width:14px;flex-basis:14px}
 .simple .v25-pane-title {padding:10px 14px;flex-wrap:nowrap}
-.simple .v25-pane-title strong {font-size:15px;white-space:nowrap}
+.simple .v25-pane-title strong {font-size:clamp(18px,1.35vw,20px);letter-spacing:-.02em;white-space:nowrap}
 .simple .v25-pane-title select {max-width:min(58%,225px);min-width:0;text-overflow:ellipsis}
-.simple .v25-stage-hint {width:max-content;max-width:96%;left:50%;transform:translateX(-50%);bottom:12px;
-  background:#10161ccc;color:white;padding:6px 10px;border-radius:7px;opacity:1;font-size:12px}
+.simple .v25-stage-hint {bottom:12px;padding:6px 10px;border-radius:7px;font-size:12px}
 .simple .v25-stage-caption {top:14px;left:14px}
-.simple .v25-stage-caption span {font:500 12px var(--font-sans);border:0;padding:5px 8px}
+.simple .v25-stage-caption span {font:500 12px var(--font-mono);border:0;padding:5px 8px}
+.simple .v25-stage-caption .v25-phase {font:580 12px/1.35 var(--font-sans)}
 .quick-score {position:absolute;top:14px;left:14px;background:#0b121de8;color:white;border-radius:10px;
   padding:11px 14px;display:grid;gap:4px;pointer-events:none;z-index:4;max-width:90%}
-.quick-score span {color:#c9d3de;font-weight:600;font-size:10px;letter-spacing:.08em}
-.quick-score strong {font-size:24px;font-variant-numeric:tabular-nums}
-.quick-score small {font-size:13px}
+.quick-score span {color:#d4dce6;font-weight:660;font-size:11px;letter-spacing:.095em}
+.quick-score strong {font:740 clamp(29px,2.3vw,36px)/1.12 var(--font-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.quick-score small {font:580 13px var(--font-sans);letter-spacing:0}
 .simple .v20-sim-dock {position:relative;inset:auto;flex:none;width:auto;max-width:none;margin:0 16px 12px;
   padding:12px;gap:12px;box-shadow:none;background:var(--bg-charcoal)}
-.simple .v20-btn-bowl {padding:10px 30px;font-size:16px;border-radius:8px;background:#c5f82a;color:#10161c}
+.simple .v20-btn-bowl {padding:10px 30px;font-size:17px;letter-spacing:.01em;border-radius:8px;background:#c5f82a;color:#10161c}
 .simple .v20-range {accent-color:var(--accent-lime)}
 @media(max-width:1100px){
   .simple .v20-topbar {padding:6px 10px}
-  .simple .v20-nav-btn {padding:7px}
+  .simple .v20-nav-btn {padding:7px;font-size:13px}
   .simple .v20-top-actions button {display:none}
   .simple .v25-layoutbar {padding:8px}
   .simple .v25-views {padding:0 8px 8px}
@@ -764,7 +788,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   .simple .v20-nav {order:3;width:100%;justify-content:center;flex-wrap:wrap}
   .simple .v25-tab {font-size:12px;padding:7px}
   .simple .v25-pane-title {padding:7px}
-  .simple .v25-pane-title strong {font-size:13px}
+  .simple .v25-pane-title strong {font-size:15px}
 }
 @media(max-width:780px){
   .simple .v25-views.dual>.v25-mechanism,.simple .v25-views.dual>.v25-pitch {height:auto;flex:1 0 218px;min-height:218px}
@@ -772,13 +796,13 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   .simple .dual .v25-stage-hint {display:none}
   .simple .dual .v25-stage-caption {top:6px;left:6px}
   .simple .dual .quick-score {top:6px;left:6px;padding:5px 8px;gap:2px}
-  .simple .dual .quick-score strong {font-size:17px}
+  .simple .dual .quick-score strong {font-size:20px}
   .simple .dual .quick-score span {font-size:9px}
   .simple .v25-layout-switch {gap:0}
   .simple .v25-tab {padding:7px 5px}
   .simple .v25-pane-title select {padding:5px 7px}
   .simple .v25-views.dual>section {scroll-snap-align:start}
-  .simple .v20-nav-btn {font-size:11px;padding:6px 4px}
+  .simple .v20-nav-btn {font-size:11.5px;padding:6px 4px}
   .simple .v25-layoutbar {gap:5px;justify-content:space-between}
   .quick-preset {width:100%;justify-content:space-between}
   .quick-preset select {max-width:74%}

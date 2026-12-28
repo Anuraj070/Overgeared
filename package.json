@@ -10,6 +10,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@fontsource-variable/saira": "6.0.1",
     "plotly.js-dist-min": "^3.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

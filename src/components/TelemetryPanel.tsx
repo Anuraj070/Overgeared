@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { MonteCarloSummary, SimulationResult, ThemeMode } from '../types/domain';
-import { getPlotly } from '../utilities/plotlyClient';
+import { getPlotly, plotConfig, plotFont, plotPng } from '../utilities/plotlyClient';
 import { MOTOR_CATALOG } from '../actuators/motorDatabase';
 
 export type PlotGroup = 'kinematics' | 'dynamics' | 'electrical' | 'energy' | 'reliability';
@@ -156,7 +156,7 @@ export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
         title: { text: title, font: { size: 12.5, color: textCol }, x: 0.01, xanchor: 'left' },
         paper_bgcolor: bgCol,
         plot_bgcolor: bgCol,
-        font: { family: 'Inter, sans-serif', size: 11.5, color: textCol },
+        font: { ...plotFont, color: textCol },
         margin: { l: 58, r: y2Title ? 60 : 20, t: 54, b: 42 },
         legend: {
           orientation: 'h',
@@ -408,13 +408,12 @@ export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
     if (!Plotly) return;
     if (plotRef.current) {
       Plotly.react(plotRef.current, plotSpec.data, plotSpec.layout, {
-        responsive: true,
-        displaylogo: false,
+        ...plotConfig,
         modeBarButtonsToRemove: ['lasso2d', 'select2d'],
       });
     }
     if (fullscreen && fsPlotRef.current) {
-      Plotly.react(fsPlotRef.current, plotSpec.data, plotSpec.layout, { responsive: true, displaylogo: false });
+      Plotly.react(fsPlotRef.current, plotSpec.data, plotSpec.layout, plotConfig);
     }
   }, [plotSpec, fullscreen]);
 
@@ -425,9 +424,8 @@ export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
     Plotly.downloadImage(el, {
       format,
       filename: `BowlingLab_V22_Config${simResult.configKey}_${subPlot}`,
-      width: 1200,
-      height: 620,
-      scale: 2,
+      ...plotPng,
+      scale: format === 'png' ? plotPng.scale : 2,
     });
   };
 

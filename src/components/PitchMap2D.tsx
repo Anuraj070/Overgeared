@@ -82,7 +82,7 @@ export const PitchMap2D: React.FC<PitchMap2DProps> = ({
         ))}
         {/* Scale Ticks */}
         {[0, 4, 8, 12, 16, 19.15].map((tick) => (
-          <text key={tick} x={mapX(tick)} y={H - 3} fill="#788696" fontSize="9" fontFamily="monospace" textAnchor="middle">
+          <text key={tick} x={mapX(tick)} y={H - 3} fill="#788696" fontSize="9" fontFamily="var(--font-mono)" textAnchor="middle">
             {tick === 19.15 ? '19.15m' : `${tick}m`}
           </text>
         ))}

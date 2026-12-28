@@ -60,6 +60,15 @@ const STUMP_R = 0.018;
 const BAIL_L = 0.096;
 const BAIL_R = 0.009;
 
+// Supersample ordinary displays and retain native detail on dense displays.
+// Budget extra samples per canvas because dual views also allocate two MSAA buffers.
+const RENDER_PROFILES = {
+  low:    { minScale: 1,    maxScale: 1,    pixels: 0,         shadowSize: 0 },
+  medium: { minScale: 1.35, maxScale: 2,    pixels: 4_194_304, shadowSize: 1024 },
+  high:   { minScale: 1.65, maxScale: 2.25, pixels: 6_291_456, shadowSize: 2048 },
+  ultra:  { minScale: 2,    maxScale: 3,    pixels: 8_388_608, shadowSize: 4096 },
+};
+
 function physToThree(x: number, y: number, z: number): THREE.Vector3 {
   return new THREE.Vector3(x, z, -y);
 }
@@ -94,6 +103,7 @@ export class SceneViewport {
   private uiTheme: ThemeMode = 'dark';
   private graphicsPreset: GraphicsPresetId = 'medium';
   private activeQuality: Exclude<GraphicsPresetId, 'auto'> = 'medium';
+  private displayScale = window.devicePixelRatio || 1;
   private crowdDensity: CrowdDensityId = 'partial';
 
   // CAD Hierarchy & Transforms (GLBs are CAD Z-up; machineRoot rotates -90° around X into Three.js Y-up)
@@ -213,8 +223,8 @@ export class SceneViewport {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const w = Math.max(container.clientWidth, 320);
-    const h = Math.max(container.clientHeight, 240);
+    const w = container.clientWidth || 320;
+    const h = container.clientHeight || 240;
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -222,8 +232,7 @@ export class SceneViewport {
       powerPreference: 'high-performance',
       preserveDrawingBuffer: true,
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    this.renderer.setSize(w, h);
+    this.resizeBuffer(w, h);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -673,36 +682,18 @@ export class SceneViewport {
 
   public setGraphicsPreset(preset: GraphicsPresetId) {
     this.graphicsPreset = preset;
-    if (preset === 'auto') {
-      const dpr = window.devicePixelRatio || 1;
-      this.activeQuality = dpr >= 2 ? 'medium' : 'high';
-    } else {
-      this.activeQuality = preset;
+    this.displayScale = window.devicePixelRatio || 1;
+    this.activeQuality = preset === 'auto' ? (this.displayScale >= 2 ? 'medium' : 'high') : preset;
+    this.handleResize();
+    const { shadowSize } = RENDER_PROFILES[this.activeQuality];
+    this.renderer.shadowMap.enabled = shadowSize > 0;
+    this.stadium.setGrassTuftsVisible(this.activeQuality !== 'low');
+    const shadow = this.sunLight.shadow;
+    if (!shadowSize || shadow.mapSize.width !== shadowSize) {
+      shadow.map?.dispose();
+      shadow.map = null;
+      if (shadowSize) shadow.mapSize.set(shadowSize, shadowSize);
     }
-    const q = this.activeQuality;
-    const dpr = window.devicePixelRatio || 1;
-    if (q === 'ultra') {
-      this.renderer.setPixelRatio(Math.min(dpr, 2));
-      this.renderer.shadowMap.enabled = true;
-      this.sunLight.shadow.mapSize.set(4096, 4096);
-      this.stadium.setGrassTuftsVisible(true);
-    } else if (q === 'high') {
-      this.renderer.setPixelRatio(Math.min(dpr, 1.75));
-      this.renderer.shadowMap.enabled = true;
-      this.sunLight.shadow.mapSize.set(2048, 2048);
-      this.stadium.setGrassTuftsVisible(true);
-    } else if (q === 'medium') {
-      this.renderer.setPixelRatio(Math.min(dpr, 1.35));
-      this.renderer.shadowMap.enabled = true;
-      this.sunLight.shadow.mapSize.set(1024, 1024);
-      this.stadium.setGrassTuftsVisible(true);
-    } else {
-      this.renderer.setPixelRatio(1);
-      this.renderer.shadowMap.enabled = false;
-      this.stadium.setGrassTuftsVisible(false);
-    }
-    this.sunLight.shadow.map?.dispose();
-    this.sunLight.shadow.map = null;
   }
 
   public setScoreboardData(data: ScoreboardData) {
@@ -1686,19 +1677,38 @@ export class SceneViewport {
     this.callbacks.onSelectComponent?.(grp);
   };
 
+  private resizeBuffer(w: number, h: number) {
+    const { minScale, maxScale, pixels } = RENDER_PROFILES[this.activeQuality];
+    const desired = THREE.MathUtils.clamp(this.displayScale, minScale, maxScale);
+    const budget = Math.max(1, Math.sqrt(pixels / (w * h)));
+    const maxSide = this.renderer.capabilities.maxTextureSize / Math.max(w, h);
+    const scale = Math.min(desired, budget, maxSide);
+    const canvas = this.renderer.domElement;
+    if (canvas.width !== Math.floor(w * scale) || canvas.height !== Math.floor(h * scale)
+      || this.renderer.getPixelRatio() !== scale) {
+      // Set both dimensions and density at once, leaving layout and picking in CSS pixels.
+      this.renderer.setDrawingBufferSize(w, h, scale);
+    }
+  }
+
   private handleResize() {
     if (this.disposed) return;
-    const w = Math.max(this.container.clientWidth, 160);
-    const h = Math.max(this.container.clientHeight, 160);
+    const w = this.container.clientWidth;
+    const h = this.container.clientHeight;
+    if (!w || !h) return;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h);
+    this.resizeBuffer(w, h);
   }
 
   private animate = () => {
     if (this.disposed) return;
     const t0 = performance.now();
     this.rafId = requestAnimationFrame(this.animate);
+    // Moving a window to another monitor can change density without a CSS resize.
+    if (this.displayScale !== (window.devicePixelRatio || 1)) {
+      this.setGraphicsPreset(this.graphicsPreset);
+    }
 
     if (Math.abs(this.explodedFactor - this.targetExploded) > 0.002) {
       this.explodedFactor += (this.targetExploded - this.explodedFactor) * (this.reducedMotion ? 1 : 0.14);

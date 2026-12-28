@@ -67,10 +67,10 @@ const SPEED_OPTIONS = [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0];
 
 const BowlingLabLogo: React.FC = () => (
   <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-    <circle cx="14" cy="14" r="12" stroke="#c5f82a" strokeWidth="2" />
-    <path d="M5.5 18.5C9.5 13 18.5 15 22.5 9.5" stroke="#c5f82a" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="2.5 2" />
-    <line x1="14" y1="14" x2="21.5" y2="6.5" stroke="#54c8ff" strokeWidth="2.4" strokeLinecap="round" />
-    <circle cx="14" cy="14" r="2.8" fill="#54c8ff" />
+    <circle cx="14" cy="14" r="12" stroke="var(--accent-lime)" strokeWidth="2" />
+    <path d="M5.5 18.5C9.5 13 18.5 15 22.5 9.5" stroke="var(--accent-lime)" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="2.5 2" />
+    <line x1="14" y1="14" x2="21.5" y2="6.5" stroke="var(--accent-ice)" strokeWidth="2.4" strokeLinecap="round" />
+    <circle cx="14" cy="14" r="2.8" fill="var(--accent-ice)" />
   </svg>
 );
 
@@ -554,10 +554,10 @@ export const StadiumWorkbench: React.FC = () => {
       {/* Top Primary Navigation Bar — Always Docked (Zero Overlap with Layout Controls!) */}
       {!presentationMode && (
         <header className="v20-topbar no-print">
-          <div className="v20-brand" title="Overgeared — BowlingLab V26 · Stadium & Mechanism Studio">
+          <div className="v20-brand" title="Overgeared — BOWLINGLAB V26 · Stadium & Mechanism Studio">
             <BowlingLabLogo />
             <div>
-              <div className="v20-brand-name">BOWLINGLAB V26</div>
+              <div className="v20-brand-name">BOWLINGLAB <span>V26</span></div>
               <div className="v20-brand-edition">STADIUM &amp; MECHANISM STUDIO</div>
             </div>
           </div>

@@ -36,7 +36,7 @@ import {
 } from '../controllers/controllerModels';
 import { simulateDelivery } from '../physics/simulator';
 import { PARAMETER_DATABASE } from '../validation/parameterDatabase';
-import { getPlotly } from '../utilities/plotlyClient';
+import { getPlotly, plotConfig, plotFont } from '../utilities/plotlyClient';
 import { createExperimentSnapshot } from '../validation/snapshotManager';
 
 type ResearchTab = 'montecarlo' | 'sensitivity' | 'history' | 'provenance' | 'validation';
@@ -378,13 +378,13 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
           title: { text: '2D Pitch Landing Dispersion (Derived from 3D Flight)', font: { size: 13, color: textCol } },
           paper_bgcolor: bgCol,
           plot_bgcolor: bgCol,
-          font: { color: textCol, size: 11.5 },
+          font: { ...plotFont, color: textCol },
           margin: { l: 55, r: 20, t: 48, b: 44 },
           legend: { orientation: 'h', y: 1.15 },
           xaxis: { title: 'Down-Pitch X (m)', gridcolor: gridCol, range: [6, 20.5] },
           yaxis: { title: 'Lateral Y (m)', gridcolor: gridCol, range: [-1.2, 1.2] },
         },
-        { responsive: true, displaylogo: false }
+        plotConfig
       );
     }
 
@@ -404,7 +404,7 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
           title: { text: 'Release Elevation Distribution (±1° Acceptance)', font: { size: 13, color: textCol } },
           paper_bgcolor: bgCol,
           plot_bgcolor: bgCol,
-          font: { color: textCol, size: 11.5 },
+          font: { ...plotFont, color: textCol },
           margin: { l: 52, r: 20, t: 48, b: 44 },
           xaxis: { title: 'Elevation (deg)', gridcolor: gridCol },
           yaxis: { title: 'Deliveries', gridcolor: gridCol },
@@ -413,7 +413,7 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
             { type: 'line', x0: selectedExp!.params.angle + 1, x1: selectedExp!.params.angle + 1, yref: 'paper', y0: 0, y1: 1, line: { color: '#ffb547', dash: 'dash' } },
           ],
         },
-        { responsive: true, displaylogo: false }
+        plotConfig
       );
     }
   }, [displayedMc, theme, subTab, visible]);
@@ -436,14 +436,14 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
         title: { text: `Deterministic Parameter Sweep — ${sweepParam}`, font: { size: 13.5, color: textCol } },
         paper_bgcolor: bgCol,
         plot_bgcolor: bgCol,
-        font: { color: textCol, size: 12 },
+        font: { ...plotFont, color: textCol },
         margin: { l: 58, r: 58, t: 50, b: 48 },
         legend: { orientation: 'h', y: 1.13 },
         xaxis: { title: sweepParam, gridcolor: gridCol },
         yaxis: { title: 'Release Angle (deg)', gridcolor: gridCol },
         yaxis2: { title: 'Speed (km/h)', overlaying: 'y', side: 'right', showgrid: false },
       },
-      { responsive: true, displaylogo: false }
+      plotConfig
     );
   }, [sweepResults, sweepParam, theme, subTab, visible]);
 
