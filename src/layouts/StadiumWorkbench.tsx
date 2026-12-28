@@ -541,14 +541,16 @@ export const StadiumWorkbench: React.FC = () => {
   const bncPct = displayResult.bouncePoint ? (displayResult.bouncePoint.t / maxSimTime) * 100 : null;
   const wkPct = displayResult.wicket.strikeTime ? (displayResult.wicket.strikeTime / maxSimTime) * 100 : null;
 
+  const [simpleMode, setSimpleMode] = useState(true);
+  const simple = simpleMode && workspace === "simulation" && !presentationMode;
   const isSimWorkspace = workspace === 'simulation';
 
   return (
-    <div className="v20-shell">
+    <div className={simple ? "v20-shell simple" : "v20-shell"}>
       {/* Top Primary Navigation Bar — Always Docked (Zero Overlap with Layout Controls!) */}
       {!presentationMode && (
         <header className="v20-topbar no-print">
-          <div className="v20-brand">
+          <div className="v20-brand" title="Overgeared — BowlingLab V26 · Stadium & Mechanism Studio">
             <BowlingLabLogo />
             <div>
               <div className="v20-brand-name">BOWLINGLAB V26</div>
@@ -650,10 +652,19 @@ export const StadiumWorkbench: React.FC = () => {
         <main className="v20-workspace v25-workspace">
           {!presentationMode && (
             <div className="v25-layoutbar">
-              <div>
+              <button className="mode-switch" onClick={() => setSimpleMode(!simpleMode)}
+                title={simple ? 'Show inspection tools, telemetry and all V26 controls' : 'Return to simplified controls'}>
+                {simple ? 'Advanced tools' : 'Simple view'}
+              </button>
+              {simple ? <label className="quick-preset">Delivery
+                <select aria-label="Delivery preset" className="v20-select" disabled={isReplay} value={displayPresetId}
+                  onChange={e => { setPlaying(false); setPresetId(e.target.value as DeliveryPresetId); setHasPlayed(false); setSimTime(0); }}>
+                  {Object.values(DELIVERY_PRESETS).map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
+                </select>
+              </label> : <div className="workbench-title">
                 <strong>Delivery workbench</strong>
                 <span>One delivery clock · {mechSplitPct}% mechanism / {100 - mechSplitPct}% stadium</span>
-              </div>
+              </div>}
               <div className="v25-layout-switch" role="group" aria-label="Operating mode shortcuts">
                 <button
                   className={'v25-tab ' + (viewLayout === 'mechanism' && playbackSpeed <= 0.05 ? 'active' : '')}
@@ -674,10 +685,10 @@ export const StadiumWorkbench: React.FC = () => {
                   Pitch only
                 </button>
                 <button
-                  className={'v25-tab ' + (viewLayout === 'mechanism' && playbackSpeed > 0.05 ? 'active' : '')}
-                  onClick={() => setViewLayout('mechanism')}
+                  className={'v25-tab ' + (viewLayout === 'mechanism' && (simple || playbackSpeed > 0.05) ? 'active' : '')}
+                  onClick={() => { setViewLayout('mechanism'); if (simple) setWalkthroughStepIdx(null); }}
                 >
-                  Mechanism only
+                  {simple ? 'Machine only' : 'Mechanism only'}
                 </button>
                 <button
                   className={'v25-tab ' + (walkthroughStepIdx !== null ? 'active' : '')}
@@ -694,7 +705,7 @@ export const StadiumWorkbench: React.FC = () => {
             style={{ '--mech-split': `${mechSplitPct}%` } as React.CSSProperties}
           >
             {!presentationMode && viewLayout !== 'pitch' && (
-              <MechanismLab
+              <MechanismLab simple={simple}
                 result={displayResult}
                 time={simTime}
                 theme={theme}
@@ -742,7 +753,11 @@ export const StadiumWorkbench: React.FC = () => {
               />
             )}
             {(presentationMode || viewLayout!=='mechanism') && <section className="v25-pitch">
-            {!presentationMode && <header className="v25-pane-title"><div><strong>Stadium &amp; delivery</strong><small>20.12 m · full-scale flight and wicket impact</small></div></header>}
+            {!presentationMode && <header className="v25-pane-title"><div><strong>{simple ? 'Stadium' : 'Stadium & delivery'}</strong><small>20.12 m · full-scale flight and wicket impact</small></div>
+              {simple && <select aria-label="Stadium camera" className="v20-select" value={cameraPreset} onChange={e => handleCameraPreset(e.target.value as CameraPresetId)}>
+                {CAMERA_PRESET_LIST.map(c => <option key={c.id} value={c.id}>{c.label.replace(/^\d+\s*·\s*/, '').replace('Full Cricket Pitch (20.12 m)', 'Full pitch')}</option>)}
+              </select>}
+            </header>}
             <div className="v25-pitch-stage">
           <ViewportCanvas
             ref={vpRef}
@@ -783,7 +798,7 @@ export const StadiumWorkbench: React.FC = () => {
 
           {/* Event-Gated Broadcast Corner Card */}
           {!presentationMode && (
-            <BroadcastHud
+            <BroadcastHud simple={simple}
               deliveryNumber={displayDeliveryNum}
               deliveryId={activeReplayDelivery?.deliveryId}
               lifecycleState={lifecycleState}
@@ -895,7 +910,7 @@ export const StadiumWorkbench: React.FC = () => {
           {/* Floating Bottom Playback Dock */}
           {!presentationMode && (
             <div className="v20-sim-dock no-print">
-              <button className="v20-btn v20-btn-bowl" onClick={handleBowl}>BOWL</button>
+              <button className="v20-btn v20-btn-bowl" onClick={handleBowl}>{simple ? 'Bowl' : 'BOWL'}</button>
               <button className="v20-btn v20-btn-sm" onClick={() => { setHasPlayed(true); if (!playing && simTime >= maxSimTime - .001) setSimTime(0); setPlaying((p) => !p); }}>
                 {playing ? 'Pause' : 'Play'}
               </button>
@@ -918,17 +933,17 @@ export const StadiumWorkbench: React.FC = () => {
                 />
               </div>
 
-              <span className="mono" style={{ fontSize: 12, color: 'var(--text-secondary)', minWidth: 68 }}>
+              <span className="mono v26-dock-time" title="Current simulation time / total delivery duration">
                 {(simTime * 1000).toFixed(0)} / {(maxSimTime * 1000).toFixed(0)} ms
               </span>
 
-              <select aria-label="Playback Speed" className="v20-select mono" style={{ padding: '4px 7px', fontSize: 12 }} value={playbackSpeed} onChange={(e) => setPlaybackSpeed(Number(e.target.value))}>
+              <select aria-label="Playback Speed" title="Playback speed multiplier" className="v20-select mono" style={{ padding: '4px 7px', fontSize: 12, flexShrink: 0 }} value={playbackSpeed} onChange={(e) => setPlaybackSpeed(Number(e.target.value))}>
                 {SPEED_OPTIONS.map((s) => <option key={s} value={s}>{s}×</option>)}
               </select>
 
-              <button className={`v20-btn v20-btn-sm ${loopReplay ? 'v20-btn-ice' : ''}`} onClick={() => setLoopReplay((l) => !l)}>Loop</button>
+              <button className={`dock-loop v20-btn v20-btn-sm ${loopReplay ? 'v20-btn-ice' : ''}`} onClick={() => setLoopReplay((l) => !l)}>Loop</button>
 
-              <select aria-label="Camera View" className="v20-select" style={{ padding: '4px 8px', fontSize: 12, maxWidth: 240 }} value={cameraPreset} onChange={(e) => handleCameraPreset(e.target.value as CameraPresetId)}>
+              <select aria-label="Camera View" title="Stadium camera preset" className="v20-select v26-dock-camera" value={cameraPreset} onChange={(e) => handleCameraPreset(e.target.value as CameraPresetId)}>
                 {CAMERA_PRESET_LIST.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
               </select>
 
@@ -971,7 +986,7 @@ export const StadiumWorkbench: React.FC = () => {
                   </div>
                 )}
               </div>
-              <button className={`v20-btn v20-btn-sm ${showDeliveryDrawer ? 'v20-btn-ice' : ''}`} onClick={() => setShowDeliveryDrawer((s) => !s)}>Controls</button>
+              <button className={`v20-btn v20-btn-sm ${showDeliveryDrawer ? 'v20-btn-ice' : ''}`} onClick={() => setShowDeliveryDrawer((s) => !s)}>{simple ? 'Settings' : 'Controls'}</button>
             </div>
           )}
         </main>

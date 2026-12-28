@@ -113,7 +113,7 @@ export class CameraController {
       const halfD =
         0.5 * (Math.abs(dir.x) * size.x + Math.abs(dir.y) * size.y + Math.abs(dir.z) * size.z);
 
-      const pad = def.dynamicFocusGroup === 'MACHINE' ? 1.18 : def.dynamicFocusGroup === 'GATE' ? 1.35 : 1.24;
+      const pad = def.dynamicFocusGroup === 'MACHINE' ? 1.12 : def.dynamicFocusGroup === 'GATE' ? 1.35 : 1.24;
       const distV = (halfH * pad) / Math.tan(fovRad * 0.5);
       const distH = (halfW * pad) / Math.tan(hFov * 0.5);
       const minDist = def.dynamicFocusGroup === 'GATE' ? 0.30 : def.dynamicFocusGroup === 'WRIST' ? 0.44 : 0.65;

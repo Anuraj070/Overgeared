@@ -18,6 +18,7 @@ interface BroadcastHudProps {
   simTime: number;
   hasPlayed: boolean;
   isReplay?: boolean;
+  simple?: boolean;
   compact?: boolean;
   onExitReplay?: () => void;
 }
@@ -31,6 +32,7 @@ export const BroadcastHud: React.FC<BroadcastHudProps> = ({
   simTime,
   hasPlayed,
   isReplay = false,
+  simple = false,
   compact = false,
   onExitReplay,
 }) => {
@@ -86,6 +88,14 @@ export const BroadcastHud: React.FC<BroadcastHudProps> = ({
         : simResult.acceptance.overallCombinedAcceptance
           ? 'MECH PASS'
           : 'MECH FAIL';
+
+  if (simple) return (
+    <div className="quick-score">
+      <span>{speedSub}</span>
+      <strong>{speedLabel} <small>km/h</small></strong>
+      <span>{finished ? outcomeText : topBadgeText}</span>
+    </div>
+  );
 
   return (
     <div className="v20-broadcast-hud">
@@ -163,7 +173,7 @@ export const BroadcastHud: React.FC<BroadcastHudProps> = ({
 
       <div style={{display:'flex', justifyContent:'space-between', gap:8, paddingTop:9, borderTop:'1px solid var(--border)', marginTop:8, fontSize:11}}>
         <span>Landing: {bounced ? (simResult.acceptance.landingAccurate ? 'ON TARGET' : 'OFF TARGET') : '—'}</span>
-        <span style={{color:'var(--text-muted)'}}>FEA pending</span>
+        <span style={{color:'var(--text-muted)'}} title="Analytical beam estimates only; external ANSYS FEA and physical hardware validation are pending">FEA pending</span>
       </div>
       {isReplay && onExitReplay && (
         <button

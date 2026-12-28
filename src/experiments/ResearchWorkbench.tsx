@@ -1,8 +1,17 @@
+import v26Ablation from '../../reports/v26_robustness_ablation.json';
 import pairedStudy from '../../reports/v24_paired.json';
 import largeStudy from '../../reports/v24_robustness.json';
 import combinedStudy from '../../reports/v24_combined_1000.json';
 import thermalEnvelope from '../../reports/v24_thermal_envelope.json';
-const validationRows = [...pairedStudy.rows.filter(row=>!row.name.startsWith('Combined adverse')), ...largeStudy.rows.filter(row=>row.n===10000 && !row.name.startsWith('Combined adverse')), ...combinedStudy.rows];
+const historicalV24Rows = [...pairedStudy.rows.filter(row=>!row.name.startsWith('Combined adverse')), ...largeStudy.rows.filter(row=>row.n===10000 && !row.name.startsWith('Combined adverse')), ...combinedStudy.rows];
+const v26FaultRows = v26Ablation.rows.filter((r) => !r.isTradeStudy);
+const v26TradeRows = v26Ablation.rows.filter((r) => r.isTradeStudy);
+const V26_CTRL_LABEL: Record<string, string> = {
+  local_pd: 'Local PD (E)',
+  local_predictive: 'Scalar Predictive (F)',
+  local_adaptive: 'Adaptive Observer',
+  phase_locked: 'Phase Locked (Exp.)',
+};
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
@@ -24,7 +33,6 @@ import {
   checkControllerFaultCompatibility,
   defaultControllerForConfig,
 } from '../controllers/controllerModels';
-import { runMonteCarloBatch } from './monteCarloCore';
 import { simulateDelivery } from '../physics/simulator';
 import { PARAMETER_DATABASE } from '../validation/parameterDatabase';
 import { getPlotly } from '../utilities/plotlyClient';
@@ -514,35 +522,165 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
 
       <div className="v20-research-body">
         {subTab === 'validation' && (
-          <div style={{display:'grid',gap:12}}>
+          <div style={{ display: 'grid', gap: 14 }}>
+            {/* Primary Authoritative V26.0 Robustness Ablation Study */}
             <div className="v20-card">
-              <div className="v20-card-title">BowlingLab V26 · 125 km/h robustness study</div>
-              <div style={{fontSize:12,color:'var(--text-secondary)',marginBottom:14}}>Completed, seeded trials only. ±2 ms upstream timing, fixed 17.6 m landing target ±1 m; gates include full-stroke release, motor and thermal feasibility. All trials counted. Hardware and FEA pending.</div>
+              <div className="v20-card-title">
+                <span>BowlingLab V26 · Paired CRN Robustness Ablation (125 km/h)</span>
+                <span className="v20-badge v20-badge-ok mono">
+                  DATASET V{v26Ablation.softwareVersion} · {(v26Ablation.rows.length * v26Ablation.trialsPerCell).toLocaleString()} TRIALS · SEED {v26Ablation.seed}
+                </span>
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 12 }}>
+                Numerical Monte Carlo simulation (<code>reports/v26_robustness_ablation.json</code>): {v26Ablation.trialsPerCell.toLocaleString()} seeded trials/cell, ±{v26Ablation.jitterMs} ms upstream jitter, fixed {v26Ablation.targetLandingM} m ± {v26Ablation.targetRadiusM} m landing target, full 7-gate mechanical + landing criteria with zero relaxed tolerances. <strong>External ANSYS FEA and physical hardware validation remain PENDING.</strong>
+              </div>
               <div className="v20-grid-3">
-              {validationRows.filter(x=>x.controllerId==='phase_locked' && x.n===10000).map(x=>
-                <div key={x.name} style={{padding:14,border:'1px solid var(--border)',borderRadius:10,background:'var(--bg-midnight)'}}>
-                  <div style={{fontWeight:650}}>{x.name}</div>
-                  <div className="v20-kpi-v" style={{fontSize:34,color:x.combined.lowerPct>95?'var(--accent-lime)':'var(--status-warn)'}}>{x.combined.pct.toFixed(2)}%</div>
-                  <div>Mechanical · {x.combined.count.toLocaleString()} / {x.n.toLocaleString()}</div>
-                  <div>Mechanical + landing: <strong>{x.delivery?.pct.toFixed(2)}%</strong></div>
-                  <div className="mono" style={{fontSize:11}}>95% CI {x.combined.lowerPct.toFixed(2)}–{x.combined.upperPct.toFixed(2)}%</div>
-                  <div>{x.meanSpeedKmh.toFixed(2)} km/h mean release</div>
-                </div>)}
+                {(['nominal', 'shared_delay', 'sep_shift', 'grip_wear', 'thermal_derate', 'combined_adverse_all'] as const).map((sid) => {
+                  const row = v26FaultRows.find((r) => r.scenarioId === sid && r.controllerId === 'local_predictive');
+                  if (!row) return null;
+                  const pass95 = row.mechanicalCi95LowPct > 95;
+                  return (
+                    <div key={sid} style={{ padding: 12, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg-midnight)' }}>
+                      <div style={{ fontWeight: 650, fontSize: 12.5, marginBottom: 4 }}>{row.label}</div>
+                      <div className="v20-kpi-v" style={{ fontSize: 28, color: pass95 ? 'var(--accent-lime)' : 'var(--status-warn)' }}>
+                        {row.mechanicalCombinedPct.toFixed(2)}%
+                      </div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 2 }}>
+                        Config F (Scalar Predictive) · n = {row.n.toLocaleString()}
+                      </div>
+                      <div style={{ fontSize: 11.5 }}>
+                        Mech + landing: <strong className="mono">{row.mechPlusLandingPct.toFixed(2)}%</strong> · Mean <strong className="mono">{row.meanSpeedKmh.toFixed(2)} km/h</strong>
+                      </div>
+                      <div className="mono" style={{ fontSize: 10.5, color: 'var(--text-muted)', marginTop: 2 }}>
+                        Wilson 95% CI: [{row.mechanicalCi95LowPct.toFixed(2)}%, {row.mechanicalCi95HighPct.toFixed(2)}%]
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-            <div className="v20-card" style={{overflowX:'auto'}}>
-              <div className="v20-card-title">Controller comparison · explicit adverse conditions</div>
-              <table style={{width:'100%',borderCollapse:'collapse',fontSize:12,fontVariantNumeric:'tabular-nums'}}>
-                <thead><tr>{['Scenario','Controller','Trials','Mechanical %','95% CI low','Mech + landing %','Wicket %','Mean km/h'].map(h=><th key={h} style={{padding:9,textAlign:'left',borderBottom:'1px solid var(--border)'}}>{h}</th>)}</tr></thead>
-                <tbody>{validationRows.map(r=><tr key={r.name+r.controllerId+r.n} style={{borderBottom:'1px solid var(--border)'}}><td style={{padding:9}}>{r.name}</td><td>{r.controllerId==='phase_locked'?'Phase Locked (Exp.)':'Scalar Predictive (F)'}</td><td>{r.n.toLocaleString()}</td><td style={{color:r.combined.lowerPct>95?'var(--accent-lime)':'var(--status-warn)',fontWeight:700}}>{r.combined.pct.toFixed(2)}</td><td>{r.combined.lowerPct.toFixed(2)}</td><td>{r.delivery?.pct.toFixed(2)}</td><td>{r.wicketPct.toFixed(1)}</td><td>{r.meanSpeedKmh.toFixed(2)}</td></tr>)}</tbody>
+
+            <div className="v20-card" style={{ overflowX: 'auto' }}>
+              <div className="v20-card-title">
+                <span>V26.0 Single-Fault &amp; Combined-Adverse Ablation Matrix ({v26FaultRows.length} cells)</span>
+                <span className="v20-badge v20-badge-ice mono">NUMERICAL SIMULATION · SEED {v26Ablation.seed}</span>
+              </div>
+              <table className="v20-table" style={{ fontSize: 12, fontVariantNumeric: 'tabular-nums' }}>
+                <thead>
+                  <tr>
+                    {['Scenario', 'Controller', 'Trials', 'Mechanical %', '95% CI [Low–High]', 'Mech + Landing %', 'Landing Only %', 'Mean km/h'].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {v26FaultRows.map((r) => (
+                    <tr key={`${r.scenarioId}-${r.controllerId}`}>
+                      <td>{r.label}</td>
+                      <td>{V26_CTRL_LABEL[r.controllerId] ?? r.controllerId}</td>
+                      <td className="mono">{r.n.toLocaleString()}</td>
+                      <td className="mono" style={{ color: r.mechanicalCi95LowPct > 95 ? 'var(--accent-lime)' : 'var(--status-warn)', fontWeight: 700 }}>
+                        {r.mechanicalCombinedPct.toFixed(2)}%
+                      </td>
+                      <td className="mono">[{r.mechanicalCi95LowPct.toFixed(2)}, {r.mechanicalCi95HighPct.toFixed(2)}]%</td>
+                      <td className="mono">{r.mechPlusLandingPct.toFixed(2)}%</td>
+                      <td className="mono">{r.landingOnlyPct.toFixed(2)}%</td>
+                      <td className="mono">{r.meanSpeedKmh.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
               </table>
-              <p style={{fontSize:12,color:'var(--text-secondary)'}}>Phase-lock requires a prearmed hardware position trigger and known sensor delay. Severe random separation, worn grip and motor derating cannot be fixed by a clock-independent controller. These are model assumptions, not measurements. Wicket and landing are separate cricket outcomes.</p>
+              <p style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 10, marginBottom: 0 }}>
+                Honest finding: under simultaneous 5-fault combined adverse conditions (shared clock delay, physical separation shift, worn TPU pads, 82% thermal derate, +1 ms encoder lag), baseline Config F hardware yields 0.00% combined mechanical + landing acceptance because thermal current clipping and premature pad slip are physical hardware limits that no software controller can erase.
+              </p>
             </div>
+
+            <div className="v20-card" style={{ overflowX: 'auto' }}>
+              <div className="v20-card-title">
+                <span>V26.0 Hardware &amp; Operating-Envelope Trade Studies ({v26TradeRows.length} cells)</span>
+                <span className="v20-badge v20-badge-warn mono">DESIGN TRADE STUDIES · NOT BASELINE PASS</span>
+              </div>
+              <table className="v20-table" style={{ fontSize: 12, fontVariantNumeric: 'tabular-nums' }}>
+                <thead>
+                  <tr>
+                    {['Trade Study', 'Controller', 'Target km/h', 'Trials', 'Mechanical %', '95% CI Low', 'Mech + Landing %', 'Mean km/h'].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {v26TradeRows.map((r) => (
+                    <tr key={`${r.scenarioId}-${r.controllerId}`}>
+                      <td>{r.label}</td>
+                      <td>{V26_CTRL_LABEL[r.controllerId] ?? r.controllerId}</td>
+                      <td className="mono">{r.targetGoalKmh}</td>
+                      <td className="mono">{r.n.toLocaleString()}</td>
+                      <td className="mono" style={{ color: r.mechanicalCi95LowPct > 95 ? 'var(--accent-lime)' : 'var(--status-warn)', fontWeight: 700 }}>
+                        {r.mechanicalCombinedPct.toFixed(2)}%
+                      </td>
+                      <td className="mono">{r.mechanicalCi95LowPct.toFixed(2)}%</td>
+                      <td className="mono">{r.mechPlusLandingPct.toFixed(2)}%</td>
+                      <td className="mono">{r.meanSpeedKmh.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Retained Historical Baseline Archive (Explicitly Separated & Labeled Historical) */}
+            <div className="v20-card" style={{ overflowX: 'auto', borderColor: 'var(--border)' }}>
+              <div className="v20-card-title">
+                <span>Historical Baseline Archive (Retained Reference — Not V26 Output)</span>
+                <span className="v20-badge v20-badge-neutral mono">HISTORICAL · v24_paired / v24_robustness / v24_combined_1000</span>
+              </div>
+              <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginBottom: 10 }}>
+                Preserved historical 10,000-trial and 1,000-trial reference studies from the earlier release baseline for cross-version auditability. These rows are NOT V26 results.
+              </div>
+              <table className="v20-table" style={{ fontSize: 11.5, fontVariantNumeric: 'tabular-nums' }}>
+                <thead>
+                  <tr>
+                    {['Historical Scenario', 'Controller', 'Trials', 'Mechanical %', '95% CI Low', 'Mech + Landing %', 'Wicket %', 'Mean km/h'].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {historicalV24Rows.map((r) => (
+                    <tr key={r.name + r.controllerId + r.n}>
+                      <td>{r.name}</td>
+                      <td>{r.controllerId === 'phase_locked' ? 'Phase Locked (Exp.)' : 'Scalar Predictive (F)'}</td>
+                      <td className="mono">{r.n.toLocaleString()}</td>
+                      <td className="mono" style={{ color: r.combined.lowerPct > 95 ? 'var(--accent-lime)' : 'var(--status-warn)', fontWeight: 700 }}>
+                        {r.combined.pct.toFixed(2)}%
+                      </td>
+                      <td className="mono">{r.combined.lowerPct.toFixed(2)}%</td>
+                      <td className="mono">{r.delivery?.pct.toFixed(2)}%</td>
+                      <td className="mono">{r.wicketPct.toFixed(1)}%</td>
+                      <td className="mono">{r.meanSpeedKmh.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
             <div className="v20-card">
-              <div className="v20-card-title">Thermal derate · deterministic operating-envelope advisory</div>
-              <div style={{fontSize:12,color:'var(--text-secondary)',marginBottom:9}}>82% motor-current limit. No change to actual speed target; lower-speed options are explicit tradeoffs, not 125 km/h passes.</div>
-              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(120px,1fr))',gap:8}}>
-              {thermalEnvelope.rows.map(row=><div key={row.goal} style={{padding:10,borderRadius:8,border:'1px solid var(--border)'}}><div>{row.goal} km/h target</div><strong className="mono">{row.actual?.toFixed(2)} km/h</strong><div style={{color:row.mechanical?'var(--status-ok)':'var(--status-warn)'}}>{row.mechanical?'MECH PASS':'MECH FAIL'}</div></div>)}
+              <div className="v20-card-title">
+                <span>Thermal Derate · Deterministic Operating-Envelope Advisory (Historical Baseline)</span>
+                <span className="v20-badge v20-badge-neutral mono">HISTORICAL · v24_thermal_envelope</span>
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 9 }}>
+                82% motor-current limit analytical/numerical sweep. Lower-speed options are explicit speed-derate tradeoffs, not 125 km/h passes.
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(120px,1fr))', gap: 8 }}>
+                {thermalEnvelope.rows.map((row) => (
+                  <div key={row.goal} style={{ padding: 10, borderRadius: 8, border: '1px solid var(--border)' }}>
+                    <div>{row.goal} km/h target</div>
+                    <strong className="mono">{row.actual?.toFixed(2)} km/h</strong>
+                    <div style={{ color: row.mechanical ? 'var(--status-ok)' : 'var(--status-warn)' }}>
+                      {row.mechanical ? 'MECH PASS' : 'MECH FAIL'}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

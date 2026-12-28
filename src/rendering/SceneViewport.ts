@@ -117,6 +117,11 @@ export class SceneViewport {
   private mechanismCamera: CameraPresetId = 'full_machine';
   public setMechanismView(enabled: boolean) { this.mechanismView = enabled; }
   private baseLocalPos = new Map<THREE.Object3D, THREE.Vector3>();
+  // Pre-allocated scratch vectors to prevent per-frame GC allocations in setSimulationTime
+  private readonly _axisY = new THREE.Vector3(0, 1, 0);
+  private readonly _axisZ = new THREE.Vector3(0, 0, 1);
+  private readonly _tmpRotated = new THREE.Vector3();
+  private readonly _tmpBasePos = new THREE.Vector3();
 
   private explodedFactor = 0;
   private targetExploded = 0;
@@ -982,7 +987,9 @@ export class SceneViewport {
           const next = beltPoint((i * beltLength) / n + 0.001);
           const dx = next[0] - p[0], dz = next[2] - p[2], norm = Math.hypot(dx, dz) || 1;
           const nx = dz / norm, nz = -dx / norm;
-          for (const [offset, y] of [[0.004, -0.0175], [0.004, 0.0175], [0.0, 0.0175], [0.0, -0.0175]]) {
+          // 5.0 mm belt backing matches the exact Fusion 360 HTD-8M belt CAD thickness so the
+          // visual belt cleanly meets the Ø56 mm backside tensioner idler at (112.07, -195, 1127.08) mm.
+          for (const [offset, y] of [[0.005, -0.0175], [0.005, 0.0175], [0.0, 0.0175], [0.0, -0.0175]]) {
             verts.push(p[0] + nx * offset, p[1] + y, p[2] + nz * offset);
           }
           if (i < n) {
@@ -1186,12 +1193,22 @@ export class SceneViewport {
       if (!box.isEmpty()) return box;
     }
     if (grp === 'MACHINE') {
-      // Complete machine bounding box excluding transparent GUARD so framing fills viewport cleanly
+      // Complete machine bounding box excluding transparent GUARD, expanded by the full swept
+      // reach envelope of the bowling arm + wrist + ball so the arm tip never leaves the viewport
+      // during top-dead-center acceleration, release, or follow-through.
       this.machineRoot.traverse((o) => {
         if ((o as THREE.Mesh).isMesh && o.visible && o.userData.group !== 'GUARD') {
           box.expandByObject(o);
         }
       });
+      if (this.simResult) {
+        const shZ = shoulderHeightM(this.simResult.configKey);
+        const reach = this.simResult.p.L + this.simResult.p.H + 0.055;
+        // Include top-dead-center peak (+Y in Three.js = +Z in physics) and forward/rear swing span (+X/-X)
+        box.expandByPoint(new THREE.Vector3(0, shZ + reach, 0));
+        box.expandByPoint(new THREE.Vector3(reach * 0.88, shZ + reach * 0.45, 0));
+        box.expandByPoint(new THREE.Vector3(-reach * 0.94, shZ - reach * 0.15, 0));
+      }
       if (this.freeBallGroup.visible && (!this.simResult?.out || this.currentSimTime <= this.simResult.out.time)) {
         box.expandByPoint(this.freeBallGroup.position.clone().add(new THREE.Vector3(0, 0.05, 0)));
       }
@@ -1419,16 +1436,16 @@ export class SceneViewport {
     const initialQ = res.records[0]?.q[0] ?? q0;
     const drive = driveAngles(q0, initialQ, res.p.ratio, res.configKey === 'A' ? 'gear' : 'belt');
     // Anti-drift exact rigid-body rotation about each rotating mesh's baked center!
-    // (Prevents cumulative position drift across animation frames / scrubbing!)
+    // Uses pre-allocated scratch vectors to avoid per-frame GC pressure.
     for (const { obj, center, ratio } of this.rotatingDrive) {
-      const basePos = obj.position.clone();
+      this._tmpBasePos.copy(obj.position);
       const angle = (q0 - initialQ) * ratio;
       obj.rotation.y = angle;
-      const rotated = center.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+      this._tmpRotated.copy(center).applyAxisAngle(this._axisY, angle);
       obj.position.set(
-        basePos.x + (center.x - rotated.x),
-        basePos.y + (center.y - rotated.y),
-        basePos.z + (center.z - rotated.z)
+        this._tmpBasePos.x + (center.x - this._tmpRotated.x),
+        this._tmpBasePos.y + (center.y - this._tmpRotated.y),
+        this._tmpBasePos.z + (center.z - this._tmpRotated.z)
       );
     }
     if (this.beltVisual) {
@@ -1492,7 +1509,7 @@ export class SceneViewport {
       }
     }
     this.freeBallGroup.position.copy(currentBallThree);
-    this.freeBallGroup.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), phi);
+    this.freeBallGroup.quaternion.setFromAxisAngle(this._axisZ, phi);
     this.freeBallHalo.lookAt(this.camera.position);
 
     this.lastBallSimTime = t;

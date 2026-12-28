@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ViewportCanvas, ViewportCanvasHandle } from './ViewportCanvas';
 import type {
   CameraPresetId,
@@ -68,6 +68,7 @@ export function MechanismLab({
   onSlowPlay,
   playing,
   onRequestExpand,
+  simple = false,
   isExpanded = false,
 }: {
   result: SimulationResult;
@@ -80,6 +81,7 @@ export function MechanismLab({
   onSlowPlay: () => void;
   playing: boolean;
   onRequestExpand?: () => void;
+  simple?: boolean;
   isExpanded?: boolean;
 }) {
   const vpRef = useRef<ViewportCanvasHandle | null>(null);
@@ -151,6 +153,12 @@ export function MechanismLab({
   return (
     <section className="v25-mechanism" aria-label="Mechanical inspection">
       <header className="v25-pane-title">
+        {simple ? <>
+          <strong>Bowling machine</strong>
+          <select className="v20-select" aria-label="Machine view" value={viewId} onChange={e => applyView(e.target.value as MechViewId)}>
+            {VIEWS.map(v => <option value={v.id} key={v.id}>{v.label}</option>)}
+          </select>
+        </> : <>
         <div>
           <strong>
             Mechanism studio · Config {result.configKey}
@@ -173,6 +181,7 @@ export function MechanismLab({
           )}
           <span className="v25-live">{playing ? 'PLAYING' : 'INSPECT'}</span>
         </div>
+        </>}
       </header>
 
       {/* Camera Views Bar (strictly outside canvas) */}
@@ -244,7 +253,7 @@ export function MechanismLab({
         <div className="v25-stage-caption">
           <span className="v25-phase">{phase}</span>
           <span>{(time * 1000).toFixed(1)} ms</span>
-          <span>{selected ? `Selected: ${selected}` : guard ? 'Guard shown' : 'Guard hidden'}</span>
+          {(!simple || selected || guard) && <span>{selected ? `Selected: ${selected}` : guard ? 'Guard shown' : 'Guard hidden'}</span>}
         </div>
 
         {activeStep && (
@@ -278,14 +287,18 @@ export function MechanismLab({
                 ['Shoulder (J0)', rec.q[0], rec.w[0], rec.a[0], rec.motors[0].rpm, rec.motors[0].applied, rec.tau[0]],
                 ['Wrist (J1)', rec.q[1] - rec.q[0], rec.w[1] - rec.w[0], rec.a[1] - rec.a[0], rec.motors[1].rpm, rec.motors[1].applied, rec.tau[1]],
                 ['Thumb (J2)', rec.q[2] - rec.q[1], rec.w[2] - rec.w[1], rec.a[2] - rec.a[1], rec.motors[2].rpm, rec.motors[2].applied, rec.tau[2]],
-              ].map(([label, q, w, a, mRpm, mTau, jTau]) => (
-                <div key={String(label)}>
-                  <small>{label}</small>
-                  <strong>{deg(Number(q)).toFixed(1)}°</strong>
-                  <span>ω {Number(w).toFixed(1)} rad/s · α {Number(a).toFixed(0)} rad/s²</span>
-                  <span>M: {Number(mRpm).toFixed(0)} rpm · {Number(mTau).toFixed(2)} N·m | J: {Number(jTau).toFixed(1)} N·m</span>
-                </div>
-              ))}
+              ].map(([label, q, w, a, mRpm, mTau, jTau]) => {
+                const kinText = `ω ${Number(w).toFixed(1)} rad/s · α ${Number(a).toFixed(0)} rad/s²`;
+                const torqText = `M: ${Number(mRpm).toFixed(0)} rpm · ${Number(mTau).toFixed(2)} N·m | J: ${Number(jTau).toFixed(1)} N·m`;
+                return (
+                  <div key={String(label)} title={`${label}: ${deg(Number(q)).toFixed(1)}° | ${kinText} | ${torqText}`}>
+                    <small>{label}</small>
+                    <strong>{deg(Number(q)).toFixed(1)}°</strong>
+                    <span>{kinText}</span>
+                    <span>{torqText}</span>
+                  </div>
+                );
+              })}
             </div>
             <div className="v26-telem-strip">
               <span><b>Reaction F</b> {reactionN.toFixed(0)} N</span>

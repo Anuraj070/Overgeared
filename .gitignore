@@ -18,3 +18,5 @@ cad/fusion_servo_meshes.json
 *.log
 .env
 .env.*
+.vercel
+.env*

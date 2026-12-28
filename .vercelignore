@@ -18,6 +18,7 @@ cad/*
 
 # Exclude large PDF/HTML reports from Vercel upload, keep JSON datasets imported by src/
 reports/*
+!reports/v26_robustness_ablation.json
 !reports/v24_paired.json
 !reports/v24_robustness.json
 !reports/v24_combined_1000.json

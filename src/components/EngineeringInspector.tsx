@@ -23,6 +23,7 @@ import { evaluateCadConsistency } from '../cad/cadConsistency';
 import { validateAnsysJsonStrict } from '../validation/ansysValidator';
 import { computeStructuralAnalysisIdentity } from '../validation/structuralIdentity';
 import stepReport from '../../cad/V26_geometry_verification.json';
+import cadManifest from '../../cad/V26_cad_manifest.json';
 
 export type InspectorTab = 'telemetry' | 'parameters' | 'actuators' | 'structural' | 'cad';
 
@@ -709,8 +710,8 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
           <>
             <div className="v20-card" style={{ borderColor: 'rgba(66,211,146,0.35)' }}>
               <div className="v20-card-title">
-                <span>OpenCASCADE STEP Re-Import</span>
-                <span className="v20-badge v20-badge-ok">{stepReport.allPassed ? 'VERIFIED' : 'CHECK'}</span>
+                <span>CAD Geometry &amp; STEP Re-Import</span>
+                <span className="v20-badge v20-badge-ok">{stepReport.allPassed ? 'CAD VERIFIED' : 'CHECK'}</span>
               </div>
               <div className="mono" style={{ fontSize: 11.5, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
                 <div>Vol: {stepReport.measured.armVolumeMm3.toLocaleString()} mm³</div>
@@ -750,8 +751,8 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
                   <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, color: 'var(--text-secondary)' }}>
                     {cadReport.omittedComponents.map((o, i) => <li key={i} style={{ marginBottom: 4 }}>{o}</li>)}
                   </ul>
-                  <div style={{ marginTop: 8, fontSize: 11.5, color: 'var(--status-warn)' }}>
-                    Fusion 360 native script (<code>V26_Fusion360.py</code>) is syntax-verified; desktop execution pending.
+                  <div style={{ marginTop: 8, fontSize: 11.5, color: cadManifest.fusionDesktopExecution.startsWith('VERIFIED') ? 'var(--status-ok)' : 'var(--status-warn)' }}>
+                    Fusion 360 desktop execution (Servo Configs B–F): {cadManifest.fusionDesktopExecution}. Config A benchtop remains OpenCASCADE-authored. External ANSYS FEA &amp; physical prototype testing remain PENDING.
                   </div>
                 </div>
               </>

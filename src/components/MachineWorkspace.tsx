@@ -309,8 +309,8 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
       {/* Right Part Properties & OpenCASCADE STEP Verification Panel */}
       <aside className="v20-sidebar-right" style={{ width: 320 }}>
         <div className="v20-panel-hdr">
-          <span>Part &amp; STEP Verification</span>
-          <span className="v20-badge v20-badge-ok">OPENCASCADE</span>
+          <span>Part &amp; CAD Verification</span>
+          <span className="v20-badge v20-badge-ok">FUSION + STEP</span>
         </div>
 
         <div className="v20-panel-scroll">
@@ -339,7 +339,7 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
               </strong>, V24:{' '}
               <strong style={{ color: cadManifest.distinctFromV24 ? 'var(--status-ok)' : 'var(--status-err)' }}>
                 {cadManifest.distinctFromV24 ? 'YES' : 'NO'}
-              </strong>). Fusion 360 script (<code>V26_Fusion360.py</code>) syntax-checked; desktop execution pending.
+              </strong>). Fusion 360 (Servo B–F): {cadManifest.fusionDesktopExecution}. External ANSYS FEA &amp; hardware testing remain PENDING.
             </div>
           </div>
 
