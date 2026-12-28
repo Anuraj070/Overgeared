@@ -1,3 +1,4 @@
+import { SimpleView, ToolDetails } from '../components/SimpleView';
 import React, { useMemo, useRef, useState } from 'react';
 import type {
   CameraPresetId,
@@ -41,6 +42,7 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
   simTime,
   onClose,
 }) => {
+  const simple = React.useContext(SimpleView);
   const [leftCfg, setLeftCfg] = useState<ConfigKey>('D');
   const [rightCfg, setRightCfg] = useState<ConfigKey>('F');
   const [leftCtrl, setLeftCtrl] = useState<ControllerId>(defaultControllerForConfig('D'));
@@ -112,9 +114,20 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
 
   const unlockedDiffs = !lockCommon && (rightGoal !== sharedGoal || rightJitter !== sharedJitter);
 
+  const locks = <>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, whiteSpace: 'nowrap' }}>
+            <input type="checkbox" checked={lockCommon} onChange={(e) => setLockCommon(e.target.checked)} />
+            Lock Inputs
+          </label>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, whiteSpace: 'nowrap' }}>
+            <input type="checkbox" checked={syncCamera} onChange={(e) => setSyncCamera(e.target.checked)} />
+            Sync Cam
+          </label>
+  </>;
+
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-      <div
+    <div className="compare-view" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div className="compare-tools"
         style={{
           padding: '6px 10px',
           background: 'var(--bg-charcoal)',
@@ -128,9 +141,9 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap', flexShrink: 0 }}>
-          <strong style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>Compare</strong>
+          <strong style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>{simple ? 'Left' : 'Compare'}</strong>
           <select aria-label="Left Comparison Config" className="v20-select" style={{ padding: '4px 6px', fontSize: 11.5 }} value={leftCfg} onChange={(e) => { const k = e.target.value as ConfigKey; setLeftCfg(k); setLeftCtrl(defaultControllerForConfig(k)); }}>
-            {COMPARE_CONFIGS.map((k) => <option key={k} value={k}>L: {CONFIG_META[k].shortName}</option>)}
+            {COMPARE_CONFIGS.map((k) => <option key={k} value={k}>{!simple && 'L: '}{CONFIG_META[k].shortName}</option>)}
           </select>
           <select aria-label="Left Controller Override" className="v20-select" style={{ padding: '4px 6px', fontSize: 11, maxWidth: 165 }} value={leftCtrl} onChange={(e) => setLeftCtrl(e.target.value as ControllerId)}>
             <option value="open_loop">Open-Loop</option>
@@ -140,9 +153,9 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
             <option value="local_adaptive">Causal Observer</option>
             <option value="phase_locked">Phase Locked (Exp.)</option>
           </select>
-          <span style={{ color: 'var(--text-secondary)', fontWeight: 700, fontSize: 11.5 }}>vs</span>
+          <span style={{ color: 'var(--text-secondary)', fontWeight: 700, fontSize: 11.5 }}>{simple ? 'Right' : 'vs'}</span>
           <select aria-label="Right Comparison Config" className="v20-select" style={{ padding: '4px 6px', fontSize: 11.5 }} value={rightCfg} onChange={(e) => { const k = e.target.value as ConfigKey; setRightCfg(k); setRightCtrl(defaultControllerForConfig(k)); }}>
-            {COMPARE_CONFIGS.map((k) => <option key={k} value={k}>R: {CONFIG_META[k].shortName}</option>)}
+            {COMPARE_CONFIGS.map((k) => <option key={k} value={k}>{!simple && 'R: '}{CONFIG_META[k].shortName}</option>)}
           </select>
           <select aria-label="Right Controller Override" className="v20-select" style={{ padding: '4px 6px', fontSize: 11, maxWidth: 165 }} value={rightCtrl} onChange={(e) => setRightCtrl(e.target.value as ControllerId)}>
             <option value="open_loop">Open-Loop</option>
@@ -152,17 +165,12 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
             <option value="local_adaptive">Causal Observer</option>
             <option value="phase_locked">Phase Locked (Exp.)</option>
           </select>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, whiteSpace: 'nowrap' }}>
-            <input type="checkbox" checked={lockCommon} onChange={(e) => setLockCommon(e.target.checked)} />
-            Lock Inputs
-          </label>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, whiteSpace: 'nowrap' }}>
-            <input type="checkbox" checked={syncCamera} onChange={(e) => setSyncCamera(e.target.checked)} />
-            Sync Cam
-          </label>
+          {!simple && locks}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'nowrap', flexShrink: 0 }}>
+          <ToolDetails title={`Inputs · ${sharedGoal} km/h · ${sharedJitter} ms${!lockCommon ? ' · Unlocked' : ''}${sharedFaults.sharedTimingDelay ? ' · Delay on' : ''}`}>
+          {simple && <div className="compare-locks">{locks}</div>}
           <label style={{ fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 3, whiteSpace: 'nowrap' }}>
             Jitter
             <input type="number" className="v20-input mono" style={{ width: 52, padding: '3px 5px', fontSize: 11.5 }} step={0.5} min={-4} max={4} value={sharedJitter} onChange={(e) => setSharedJitter(Number(e.target.value))} /> ms
@@ -187,9 +195,10 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
             <input type="checkbox" checked={sharedFaults.sharedTimingDelay} onChange={(e) => setSharedFaults({ ...sharedFaults, sharedTimingDelay: e.target.checked })} />
             Shared Delay
           </label>
-          <button className="v20-btn v20-btn-sm v20-btn-ice" style={{ whiteSpace: 'nowrap' }} onClick={() => handlePreset('broadcast_bowling')}>Broadcast</button>
-          <button className="v20-btn v20-btn-sm" style={{ whiteSpace: 'nowrap' }} onClick={() => handlePreset('full_pitch')}>Pitch</button>
-          <button className="v20-btn v20-btn-sm" style={{ whiteSpace: 'nowrap' }} onClick={() => handlePreset('isometric_overview')}>Iso</button>
+          </ToolDetails>
+          <button className={`v20-btn v20-btn-sm ${camPreset === 'broadcast_bowling' ? 'v20-btn-ice' : ''}`} style={{ whiteSpace: 'nowrap' }} onClick={() => handlePreset('broadcast_bowling')}>Broadcast</button>
+          <button className={`v20-btn v20-btn-sm ${camPreset === 'full_pitch' ? 'v20-btn-ice' : ''}`} style={{ whiteSpace: 'nowrap' }} onClick={() => handlePreset('full_pitch')}>Pitch</button>
+          <button className={`v20-btn v20-btn-sm ${camPreset === 'isometric_overview' ? 'v20-btn-ice' : ''}`} style={{ whiteSpace: 'nowrap' }} onClick={() => handlePreset('isometric_overview')}>Iso</button>
           <button className="v20-btn v20-btn-sm" style={{ whiteSpace: 'nowrap' }} onClick={onClose}>Exit</button>
         </div>
       </div>
@@ -200,7 +209,7 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
         </div>
       )}
 
-      <div style={{ flex: '1 1 56%', minHeight: 240, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, background: 'var(--border)' }}>
+      <div className="compare-scenes" style={{ flex: '1 1 56%', minHeight: 240, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, background: 'var(--border)' }}>
         <div style={{ position: 'relative', background: 'var(--bg-midnight)', overflow: 'hidden' }}>
           <ViewportCanvas
             ref={leftVpRef}
@@ -249,14 +258,14 @@ export const CompareWorkspace: React.FC<CompareWorkspaceProps> = ({
         </div>
       </div>
 
-      <div style={{ flex: '0 0 auto', maxHeight: '36%', overflowY: 'auto', padding: '10px 14px', background: 'var(--bg-charcoal)', borderTop: '1px solid var(--border)' }}>
+      <div className="compare-results" style={{ flex: '0 0 auto', maxHeight: '36%', overflowY: 'auto', padding: '10px 14px', background: 'var(--bg-charcoal)', borderTop: '1px solid var(--border)' }}>
         <div className="v20-table-wrap">
           <table className="v20-table">
             <thead>
               <tr>
-                <th>Engineering Metric</th>
-                <th>Left — Config {leftCfg} ({leftResult.controllerId})</th>
-                <th>Right — Config {rightCfg} ({rightResult.controllerId})</th>
+                <th>{simple ? 'Metric' : 'Engineering Metric'}</th>
+                <th title={leftResult.controllerId}>{simple ? `Left · ${leftCfg}` : `Left — Config ${leftCfg} (${leftResult.controllerId})`}</th>
+                <th title={rightResult.controllerId}>{simple ? `Right · ${rightCfg}` : `Right — Config ${rightCfg} (${rightResult.controllerId})`}</th>
                 <th>Delta</th>
               </tr>
             </thead>

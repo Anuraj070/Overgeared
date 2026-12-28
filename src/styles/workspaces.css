@@ -1,0 +1,118 @@
+/* Compact workspaces share Simulation's navigation and colour system. */
+.v20-topbar:has(.mode-switch) {flex-wrap:wrap;height:auto;padding-block:8px}
+.v20-topbar .mode-switch {white-space:nowrap}
+.simple:not([data-workspace="simulation"]) .v20-top-actions button,
+.simple:is([data-workspace="research"],[data-workspace="compare"]) .v20-top-actions {display:none}
+.simple :is(.machine-view,.engineering-view,.v20-research) .v20-card-title {
+  font-size:14px;letter-spacing:0;text-transform:none;color:var(--text-primary);flex-wrap:wrap;gap:6px
+}
+.simple :is(.machine-view,.engineering-view,.v20-research) .v20-card {flex-shrink:0;padding:16px;box-shadow:none}
+.tool-details {border:1px solid var(--border);border-radius:8px;margin-block:10px;background:var(--bg-charcoal);padding:0 12px}
+.tool-details[open] {padding-bottom:12px}
+.tool-details summary {cursor:pointer;font-weight:550;padding:12px 0;font-size:13px;color:var(--text-secondary)}
+.tool-details summary:hover,.tool-details[open] summary {color:var(--text-primary)}
+.tool-details summary::marker {color:var(--accent-ice)}
+.simple .machine-view {display:grid!important;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr;gap:12px;padding:14px}
+.machine-tools {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.simple .machine-view main,.simple .machine-view aside {border:1px solid var(--border);border-radius:10px}
+.simple .machine-view main {grid-area:2/1;overflow:hidden}
+.simple .machine-view aside {grid-area:2/2;width:auto!important}
+.simple .machine-cameras,.simple .machine-view:not([data-panel="Verification"]) .v20-sidebar-right,
+.simple .machine-view[data-panel="Verification"] .v20-sidebar-left,
+.simple .machine-view[data-panel="Parts"] .v20-sidebar-left .v20-card,
+.simple .machine-view[data-panel="Inspect"] .v20-sidebar-left .v20-panel-scroll>div:first-child {display:none!important}
+.simple .machine-view .v20-sidebar-left .v20-panel-scroll>div:first-child {gap:8px!important}
+.simple .machine-view [role="button"] {padding-block:4px}
+.simple .machine-view [role="button"]:hover {color:var(--accent-ice)}
+.simple .machine-view [role="button"]~button {padding:5px 7px!important}
+.simple .engineering-view {padding:12px;gap:10px}
+.simple .engineering-view main {border-radius:10px;overflow:hidden}
+.simple .engineering-tools {background:#111820ee;padding:8px;border-radius:10px;right:12px;width:fit-content;max-width:calc(100% - 24px)}
+.simple .engineering-view .v20-sidebar-right {border:1px solid var(--border);border-radius:10px;max-width:50%}
+.simple .engineering-view .v20-tabs {flex-shrink:0;overflow-x:auto}
+.simple .engineering-view .v20-kpi-grid {gap:10px}
+.simple .engineering-view .v20-kpi {padding:12px 9px}
+.simple .engineering-view .tool-details>div {grid-template-columns:1fr!important;gap:6px!important}
+.simple .engineering-view .v20-panel-scroll {padding:12px}
+.simple .v20-research>div:first-child {background:transparent!important;flex-shrink:0}
+.simple .experiment-setup {width:min(100%,1080px);margin:18px auto;padding:24px!important}
+.simple .experiment-setup .v20-card-title {font-size:20px;margin-bottom:22px}
+.simple .experiment-setup .v20-grid-3 {margin-bottom:20px;gap:16px}
+.simple .experiment-setup .v20-grid-3 input {min-width:0;width:100%}
+.simple .experiment-setup .v20-grid-3>div:last-child {grid-template-columns:1.5fr 1fr 1fr!important}
+.simple .experiment-setup .v20-grid-3>div:last-child>div {min-width:0}
+.simple .experiment-setup .v20-grid-3 :is(input,select) {padding:10px!important;font-size:13px!important}
+.simple .experiment-setup .tool-details {margin:0;border-radius:0;border:0;border-bottom:1px solid var(--border)}
+.simple .experiment-setup summary {padding:16px 0}
+.simple .experiment-setup>div:has(label)>div[style*="margin-left"] {flex-wrap:wrap}
+.simple .v20-research-body>.v20-card {max-width:100%;overflow-x:auto}
+.simple .compare-tools {flex:none;flex-wrap:wrap!important;padding:12px 16px!important;gap:10px!important;max-height:42%;overflow:auto}
+.simple .compare-tools>div {flex-wrap:wrap!important;max-width:100%;gap:8px!important}
+.simple .compare-tools>div:first-child {display:grid!important;grid-template-columns:auto 1fr 1fr auto 1fr 1fr}
+.simple .compare-tools select {min-width:0;max-width:160px!important;width:100%;font-size:13px!important;padding:7px!important}
+.simple .compare-tools>div:first-child span {margin-left:10px}
+.simple .compare-tools .tool-details {margin:0}
+.simple .compare-tools .tool-details[open] {flex:1 0 100%}
+.simple .compare-tools summary {padding:8px 0}
+.compare-locks {display:flex;gap:12px;margin-bottom:10px}
+.simple .compare-tools .tool-details>label {margin:4px 12px 4px 0}
+.simple .compare-scenes {margin:12px 14px;gap:12px!important;background:transparent!important;min-height:160px!important}
+.simple .compare-scenes>div {border-radius:10px;border:1px solid var(--border)}
+.simple .compare-results {max-height:42%!important;padding:0 14px 12px!important;background:transparent!important}
+.simple .compare-results th {text-transform:none;letter-spacing:0;font-size:12px}
+.simple .compare-results td {padding:10px 12px}
+.simple .compare-results tr:hover {background:var(--bg-graphite)}
+@media(max-width:1160px){
+ .simple .compare-tools>div:first-child {width:100%;grid-template-columns:auto 1fr 1fr auto 1fr 1fr}
+ .simple .compare-tools select {max-width:none!important}
+ .simple .compare-tools>div:last-child {width:100%}
+ .simple .compare-tools .tool-details {margin-right:auto}
+ .simple .experiment-setup .v20-grid-3 {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .simple .experiment-setup .v20-grid-3>div:last-child {grid-column:1/-1}
+}
+@media(max-width:940px){
+ .v20-topbar:has(.mode-switch) .v20-nav {order:5;width:100%;max-width:100%;overflow:auto}
+ .simple .machine-view {grid-template-columns:1fr 300px}
+ .simple .v20-research>div:first-child {padding:8px!important;gap:8px!important}
+ .simple .v20-research .v20-nav {width:100%;flex-wrap:wrap;justify-content:flex-start}
+ .simple .v20-research .v20-nav-btn {font-size:12px}
+}
+@media(max-width:760px){
+ .v20-topbar:has(.mode-switch) .v20-top-actions {order:6;width:100%;justify-content:center}
+ .v20-topbar:has(.mode-switch) .v20-nav-btn {padding:6px 4px;font-size:11px}
+ .simple .machine-view {grid-template-columns:1fr;grid-template-rows:auto minmax(200px,1.25fr) minmax(156px,1fr);padding:8px;gap:8px;overflow:auto!important}
+ .simple .machine-view aside {grid-area:3/1}
+ .machine-tools select {max-width:32%;padding:6px!important;font-size:12px!important}
+ .simple .engineering-view {padding:6px;overflow:auto!important}
+ .simple .engineering-view>div:first-child {flex-direction:column;min-height:510px!important;gap:6px}
+ .simple .engineering-view main {flex:1 0 230px!important}
+ .simple .engineering-view .v20-resizer {display:none}
+ .simple .engineering-view .v20-sidebar-right {width:100%!important;max-width:100%;flex:1 0 270px}
+ .simple .engineering-tools {left:4px!important;bottom:4px!important;max-width:calc(100% - 8px);padding:4px;gap:3px!important}
+ .simple .engineering-tools button {padding:6px 4px;font-size:11px}
+ .simple .v20-research-body {padding:8px}
+ .simple .experiment-setup {margin:0;padding:12px!important}
+ .simple .experiment-setup .v20-grid-3 {grid-template-columns:1fr;gap:10px}
+ .simple .experiment-setup .v20-card-title {font-size:16px;margin-bottom:12px}
+ .simple .experiment-setup .v20-grid-3 :is(input,select) {padding:7px!important}
+ .simple .experiment-setup .v20-btn-bowl {padding:9px 14px}
+ .simple .compare-tools {padding:8px!important}
+ .simple .compare-tools>div:first-child {grid-template-columns:auto 1fr 1fr}
+ .simple .compare-tools>div:first-child span {margin:0}
+ .simple .compare-tools>div:last-child {gap:4px!important}
+ .simple .compare-tools .tool-details {padding-inline:6px}
+ .simple .compare-tools :is(summary,button) {font-size:11px;padding:7px 4px}
+ .simple .compare-scenes {margin:8px;gap:5px!important}
+ .simple .compare-results {padding:0 8px 8px!important}
+ .simple .compare-results :is(th,td) {font-size:11px;padding:7px 5px;white-space:normal;overflow-wrap:anywhere}
+ .simple .compare-results table {table-layout:fixed}
+}
+@media(max-width:600px) {
+ .simple .compare-scenes {grid-template-columns:1fr!important;grid-template-rows:1fr 1fr;min-height:250px!important}
+ .simple .compare-view {overflow-y:auto!important}
+ .simple .compare-results {max-height:none!important}
+ .simple .compare-tools {max-height:none}
+ .simple .machine-tools .v25-layout-switch {gap:1px}
+ .simple .machine-tools .v25-tab {font-size:11px;padding:8px 6px}
+ .simple .machine-tools select {max-width:30%}
+}

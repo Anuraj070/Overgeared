@@ -722,8 +722,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 .mode-switch:hover {border-color:var(--accent-ice)}
 .simple :is(.v20-brand-edition,.v20-top-actions [aria-label="Lighting Environment"],
-  .v20-top-actions [title="Performance & Graphics Diagnostics"],.v25-layout-switch button:first-child,
-  .v25-layout-switch button:last-child,.v25-pane-title small,.v25-motion-panel,.v26-mech-toolbar,
+  .v20-top-actions [title="Performance & Graphics Diagnostics"],.v25-layoutbar .v25-layout-switch button:first-child,
+  .v25-layoutbar .v25-layout-switch button:last-child,.v25-pane-title small,.v25-motion-panel,.v26-mech-toolbar,
   .v25-view-tabs,.v20-timeline-pins,.dock-loop,.v26-dock-camera,.v20-sim-dock button[title^="Step"]) {display:none}
 .simple .v20-topbar {padding:8px 18px;height:auto;min-height:60px}
 .simple .v20-nav {background:transparent;border:0;gap:3px}

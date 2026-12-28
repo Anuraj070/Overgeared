@@ -1,3 +1,4 @@
+import { SimpleView, ToolDetails } from '../components/SimpleView';
 import v26Ablation from '../../reports/v26_robustness_ablation.json';
 import pairedStudy from '../../reports/v24_paired.json';
 import largeStudy from '../../reports/v24_robustness.json';
@@ -65,6 +66,7 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
   onSelectHistoricalSnapshot,
   onOpenReportForSnapshot,
 }) => {
+  const simple = React.useContext(SimpleView);
   const [subTab, setSubTab] = useState<ResearchTab>('montecarlo');
 
   // Experiment draft parameters — initialised from the active snapshot and editable without mutating history
@@ -688,9 +690,9 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
 
         {subTab === 'montecarlo' && (
           <>
-            <div className="v20-card">
+            <div className="v20-card experiment-setup">
               <div className="v20-card-title">
-                <span>Experiment Setup &amp; Effective Parameter Resolution</span>
+                <span>{simple ? 'Set up a Monte Carlo experiment' : 'Experiment Setup & Effective Parameter Resolution'}</span>
                 <span className={compat.compatible ? 'v20-badge v20-badge-ok' : 'v20-badge v20-badge-err'}>
                   {compat.compatible ? 'READY' : 'INCOMPATIBLE'}
                 </span>
@@ -738,6 +740,7 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
                 </div>
               </div>
 
+              <ToolDetails title="Effective parameters">
               <div style={{ marginTop: 10, padding: '7px 10px', background: 'var(--bg-midnight)', borderRadius: 6, fontSize: 12, color: 'var(--text-secondary)', display: 'flex', flexWrap: 'wrap', gap: 16 }}>
                 <span>Effective Arm Mass: <strong className="mono" style={{ color: 'var(--accent-lime)' }}>{effectivePreview.params.ma.toFixed(4)} kg</strong></span>
                 <span>Wrist: <strong className="mono">{effectivePreview.params.mh.toFixed(3)} kg</strong></span>
@@ -747,6 +750,8 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
                 <span>Pitch e / μ: <strong className="mono">{effectivePreview.params.cor.toFixed(2)} / {effectivePreview.params.mu.toFixed(2)}</strong></span>
               </div>
 
+              </ToolDetails>
+              <ToolDetails title={`Fault conditions · ${Object.values(faults).filter(v => v === true).length} enabled · ${faults.extraSensorLagMs} ms extra latency`}>
               {/* Fault Conditions */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-subtle)' }}>
                 {(
@@ -762,17 +767,19 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
                     {label}
                   </label>
                 ))}
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, cursor: 'pointer', color: 'var(--accent-ice)', marginLeft: 'auto' }}>
-                  <input type="checkbox" checked={zeroUncertainty} onChange={(e) => { setZeroUncertainty(e.target.checked); markDirty(); }} />
-                  <strong>Zero-Uncertainty Mode</strong>
-                </label>
               </div>
 
               <div style={{display:'flex',alignItems:'center',gap:12,marginTop:10,flexWrap:'wrap'}}>
                 <label>Extra encoder latency (ms) <input aria-label="Extra encoder latency (ms)" className="v20-input mono" type="number" min={0} max={5} step={0.1} value={faults.extraSensorLagMs} onChange={e=>{setFaults({...faults,extraSensorLagMs:Math.min(5,Math.max(0,Number(e.target.value)))});markDirty();}} /></label>
                 <button className="v20-btn v20-btn-sm" onClick={()=>{setFaults({sharedTimingDelay:true,unpredictableSeparationShift:true,gripWear:true,motorThermalDerate:true,extraSensorLagMs:1,encoderNoiseMult:1});markDirty();}}>Combined adverse conditions</button>
               </div>
+              </ToolDetails>
+              <ToolDetails title={`Uncertainty · ${zeroUncertainty ? 'Off' : Object.keys(uncertainty).some(k => uncertainty[k as keyof UncertaintyConfig] !== DEFAULT_UNCERTAINTY[k as keyof UncertaintyConfig]) ? 'Custom' : 'Default'}`}>
               {/* Explicit Uncertainty Controls with Units */}
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, cursor: 'pointer', color: 'var(--accent-ice)', marginLeft: 'auto' }}>
+                  <input type="checkbox" checked={zeroUncertainty} onChange={(e) => { setZeroUncertainty(e.target.checked); markDirty(); }} />
+                  <strong>Zero-Uncertainty Mode</strong>
+                </label>
               {!zeroUncertainty && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-subtle)' }}>
                   {(
@@ -803,6 +810,7 @@ export const ResearchWorkbench: React.FC<ResearchWorkbenchProps> = ({
                 </div>
               )}
 
+              </ToolDetails>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12, alignItems: 'center' }}>
                 <label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                   Target X

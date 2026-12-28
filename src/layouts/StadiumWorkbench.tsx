@@ -1,3 +1,4 @@
+import { SimpleView } from '../components/SimpleView';
 import { MechanismLab } from '../components/MechanismLab';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
@@ -122,6 +123,7 @@ export const StadiumWorkbench: React.FC = () => {
   const [showDiagnostics, setShowDiagnostics] = useState(false);
   const [ghostEnabled, setGhostEnabled] = useState(false);
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  const [simpleGraphs, setSimpleGraphs] = useState(false);
   const [bottomPanelOpen, setBottomPanelOpen] = useState(true);
   const [rightWidth, setRightWidth] = useState(386);
   const [diagnostics, setDiagnostics] = useState<RenderDiagnostics | null>(null);
@@ -542,11 +544,13 @@ export const StadiumWorkbench: React.FC = () => {
   const wkPct = displayResult.wicket.strikeTime ? (displayResult.wicket.strikeTime / maxSimTime) * 100 : null;
 
   const [simpleMode, setSimpleMode] = useState(true);
-  const simple = simpleMode && workspace === "simulation" && !presentationMode;
+  const simple = simpleMode && !presentationMode;
+  const graphsVisible = simple ? simpleGraphs : bottomPanelOpen;
   const isSimWorkspace = workspace === 'simulation';
 
   return (
-    <div className={simple ? "v20-shell simple" : "v20-shell"}>
+    <SimpleView.Provider value={simple}>
+    <div className={simple ? "v20-shell simple" : "v20-shell"} data-workspace={workspace}>
       {/* Top Primary Navigation Bar — Always Docked (Zero Overlap with Layout Controls!) */}
       {!presentationMode && (
         <header className="v20-topbar no-print">
@@ -574,6 +578,9 @@ export const StadiumWorkbench: React.FC = () => {
             ))}
           </nav>
 
+          {!isSimWorkspace && <button className="mode-switch" onClick={() => setSimpleMode(!simpleMode)}>
+            {simple ? 'Advanced tools' : 'Simple view'}
+          </button>}
           <div className="v20-top-actions">
             <select aria-label="Machine Configuration" className="v20-select" style={{ maxWidth: 168 }} value={displayConfigKey} onChange={(e) => handleSwitchConfig(e.target.value as ConfigKey)}>
               {(['A', 'B', 'C', 'D', 'E', 'F'] as ConfigKey[]).map((k) => (
@@ -1014,7 +1021,7 @@ export const StadiumWorkbench: React.FC = () => {
 
       {/* WORKSPACE 3 — ENGINEERING (Resizable Workbench + Stroke-Window Telemetry) */}
       {workspace === 'engineering' && (
-        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div className="engineering-view" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
           <div style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden' }}>
             <main style={{ flex: 1, minWidth: 0, position: 'relative', background: 'var(--bg-midnight)' }}>
               <ViewportCanvas
@@ -1038,13 +1045,13 @@ export const StadiumWorkbench: React.FC = () => {
                 onSelectComponent={(grp) => setSelectedGroup(grp)}
                 onDiagnostics={setDiagnostics}
               />
-              <div style={{ position: 'absolute', bottom: 12, left: 12, display: 'flex', gap: 6, flexWrap: 'wrap', zIndex: 18 }}>
-                <button className="v20-btn v20-btn-bowl v20-btn-sm" onClick={handleBowl}>BOWL</button>
-                <button className={`v20-btn v20-btn-sm ${overlays.velocityVectors ? 'v20-btn-ice' : ''}`} onClick={() => handleToggleOverlay('velocityVectors')}>Vel Vec</button>
+              <div className="engineering-tools" style={{ position: 'absolute', bottom: 12, left: 12, display: 'flex', gap: 6, flexWrap: 'wrap', zIndex: 18 }}>
+                <button className="v20-btn v20-btn-bowl v20-btn-sm" onClick={handleBowl}>{simple ? "Bowl" : "BOWL"}</button>
+                <button className={`v20-btn v20-btn-sm ${overlays.velocityVectors ? 'v20-btn-ice' : ''}`} onClick={() => handleToggleOverlay('velocityVectors')}>{simple ? 'Velocity' : 'Vel Vec'}</button>
                 <button className={`v20-btn v20-btn-sm ${overlays.jointReactionForces ? 'v20-btn-ice' : ''}`} onClick={() => handleToggleOverlay('jointReactionForces')}>Reactions</button>
                 <button className={`v20-btn v20-btn-sm ${overlays.jointAxes ? 'v20-btn-ice' : ''}`} onClick={() => handleToggleOverlay('jointAxes')}>Axes</button>
-                <button className="v20-btn v20-btn-sm" onClick={() => setBottomPanelOpen((o) => !o)}>
-                  {bottomPanelOpen ? 'Hide Graphs' : 'Show Graphs'}
+                <button className="v20-btn v20-btn-sm" onClick={() => simple ? setSimpleGraphs(v => !v) : setBottomPanelOpen(o => !o)}>
+                  {graphsVisible ? 'Hide Graphs' : 'Show Graphs'}
                 </button>
                 <button className="v20-btn v20-btn-sm v20-btn-ice" style={{ background: 'rgba(10,15,20,0.9)' }} onClick={() => handleOpenReport(activeSnapshot)}>Report</button>
               </div>
@@ -1093,7 +1100,7 @@ export const StadiumWorkbench: React.FC = () => {
             </aside>
           </div>
 
-          {bottomPanelOpen && (
+          {graphsVisible && (
             <div style={{ height: 270, minHeight: 210, borderTop: '1px solid var(--border)', background: 'var(--bg-charcoal)', flexShrink: 0 }}>
               <TelemetryPanel
                 simResult={displayResult}
@@ -1171,5 +1178,6 @@ export const StadiumWorkbench: React.FC = () => {
         />
       )}
     </div>
+    </SimpleView.Provider>
   );
 };

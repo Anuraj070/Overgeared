@@ -1,3 +1,4 @@
+import { SimpleView, ToolDetails } from '../components/SimpleView';
 import React, { useMemo, useState } from 'react';
 import type {
   AnsysImportedResults,
@@ -89,6 +90,7 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
   onImportAnsys,
   onClearAnsys,
 }) => {
+  const simple = React.useContext(SimpleView);
   const [tab, setTab] = useState<InspectorTab>('telemetry');
   const [ansysError, setAnsysError] = useState<string | null>(null);
   const [lastRejected, setLastRejected] = useState<AnsysImportedResults | null>(null);
@@ -275,7 +277,7 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
           <>
             <div className="v20-card">
               <div className="v20-card-title">
-                <span>7-Gate Release &amp; Acceptance Audit</span>
+                <span>{simple ? 'Delivery results' : '7-Gate Release & Acceptance Audit'}</span>
                 <span
                   className={
                     simResult.isLiteratureReference
@@ -292,6 +294,7 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
                       : 'FAIL'}
                 </span>
               </div>
+              <ToolDetails title="Seven acceptance checks">
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, marginBottom: 8, fontSize: 11 }}>
                 {(
                   [
@@ -320,6 +323,7 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
                   </strong>
                 </div>
               </div>
+              </ToolDetails>
               <div className="v20-kpi-grid">
                 <div className="v20-kpi">
                   <div className="v20-kpi-l">Release Speed</div>
@@ -365,6 +369,7 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
                   {simResult.wicket.anyHit ? `HIT: ${simResult.wicket.stumpsHit.join(' + ')}` : 'CLEAN MISS'}
                 </span>
               </div>
+              <ToolDetails title="Impact details">
               {simResult.wicket.anyHit ? (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: 12 }}>
                   <div><span style={{ color: 'var(--text-secondary)' }}>In → Out:</span> <span className="mono">{simResult.wicket.incomingSpeedKmh.toFixed(1)} → {simResult.wicket.outgoingSpeedKmh.toFixed(1)} km/h</span></div>
@@ -381,6 +386,7 @@ export const EngineeringInspector: React.FC<EngineeringInspectorProps> = ({
                   All stumps &amp; bails undisturbed.
                 </div>
               )}
+              </ToolDetails>
             </div>
 
             {selectedCompInfo && (

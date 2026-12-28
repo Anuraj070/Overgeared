@@ -1,3 +1,4 @@
+import { SimpleView } from '../components/SimpleView';
 import React, { useMemo, useRef, useState } from 'react';
 import type {
   CadMassPropertiesFile,
@@ -45,6 +46,18 @@ interface MachineWorkspaceProps {
   onDiagnostics?: (diag: RenderDiagnostics) => void;
 }
 
+const cameras: [CameraPresetId, string][] = [
+  ['isometric_overview', 'Iso'],
+  ['full_machine', 'Front'],
+  ['side_elevation', 'Side'],
+  ['shoulder_drivetrain', 'Shoulder'],
+  ['wrist_mechanism', 'Wrist'],
+  ['thumb_grip_closeup', 'Grip'],
+  ['ball_separation', 'Separation'],
+  ['exploded_assembly', 'Exploded'],
+  ['cross_section', 'Section'],
+];
+
 export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
   simResult,
   simTime,
@@ -62,6 +75,7 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
   onDiagnostics,
 }) => {
   const vpRef = useRef<ViewportCanvasHandle | null>(null);
+  const simple = React.useContext(SimpleView);
   const [camPreset, setCamPreset] = useState<CameraPresetId>('isometric_overview');
   const [explodedAmount, setExplodedAmount] = useState(0);
   const [sectionCut, setSectionCut] = useState(false);
@@ -121,14 +135,25 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
     vpRef.current?.setCameraPreset(id, false);
   };
 
+  const [panel, setPanel] = useState('Parts');
   const maxArmTime = simResult.records.at(-1)?.time ?? .25;
 
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden' }}>
+    <div className="machine-view" data-panel={panel} style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden' }}>
+      {simple && <div className="machine-tools">
+        <select aria-label="Machine camera" className="v20-select" value={camPreset} onChange={e => handleCamera(e.target.value as CameraPresetId)}>
+          {cameras.map(([id,label]) => <option key={id} value={id}>{label === 'Iso' ? 'Isometric' : label}</option>)}
+        </select>
+        <div className="v25-layout-switch">
+          {['Parts','Inspect','Verification'].map(name =>
+            <button key={name} className={'v25-tab ' + (panel === name ? 'active' : '')}
+              aria-pressed={panel === name} onClick={() => setPanel(name)}>{name}</button>)}
+        </div>
+      </div>}
       {/* Left Collapsible CAD Component Tree */}
       <aside className="v20-sidebar-left" style={{ width: 290 }}>
         <div className="v20-panel-hdr">
-          <span>CAD Assembly Tree</span>
+          <span>{simple ? panel === 'Parts' ? 'Assembly' : 'Inspection tools' : 'CAD Assembly Tree'}</span>
           <span className="v20-badge v20-badge-ice mono">{configKey === 'A' ? 'v26_benchtop' : 'v26_servo'}</span>
         </div>
 
@@ -153,7 +178,8 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
                   }}
                   onClick={() => handleFocusGroup(g.id)}
                 >
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ flex: 1, minWidth: 0 }} role="button" tabIndex={0}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleFocusGroup(g.id); } }}>
                     <div style={{ fontSize: 12.5, fontWeight: 600, opacity: hidden ? 0.45 : 1 }}>{g.label}</div>
                     <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{g.role}</div>
                   </div>
@@ -166,7 +192,7 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
                       toggleHide(g.id);
                     }}
                   >
-                    {hidden ? 'Off' : 'On'}
+                    {simple ? hidden ? 'Show' : 'Hide' : hidden ? 'Off' : 'On'}
                   </button>
                   <button
                     className={`v20-btn v20-btn-sm ${isolated ? 'v20-btn-ice' : ''}`}
@@ -177,7 +203,7 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
                       setIsolatedGroup(isolated ? null : g.id);
                     }}
                   >
-                    Iso
+                    {simple ? isolated ? 'Restore' : 'Isolate' : 'Iso'}
                   </button>
                 </div>
               );
@@ -265,7 +291,7 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
         />
 
         {/* Bottom Studio Camera Bar */}
-        <div
+        <div className="machine-cameras"
           style={{
             position: 'absolute',
             bottom: 14,
@@ -282,19 +308,7 @@ export const MachineWorkspace: React.FC<MachineWorkspaceProps> = ({
             justifyContent: 'center',
           }}
         >
-          {(
-            [
-              ['isometric_overview', 'Iso'],
-              ['full_machine', 'Front'],
-              ['side_elevation', 'Side'],
-              ['shoulder_drivetrain', 'Shoulder'],
-              ['wrist_mechanism', 'Wrist'],
-              ['thumb_grip_closeup', 'Grip'],
-              ['ball_separation', 'Separation'],
-              ['exploded_assembly', 'Exploded'],
-              ['cross_section', 'Section'],
-            ] as [CameraPresetId, string][]
-          ).map(([id, lbl]) => (
+          {cameras.map(([id, lbl]) => (
             <button
               key={id}
               className={`v20-btn v20-btn-sm ${camPreset === id ? 'v20-btn-ice' : ''}`}
